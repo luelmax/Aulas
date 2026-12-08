@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funções inorgânicas · Modelo de aula</title>
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css?v=1">
+  <link rel="stylesheet" href="../assets/css/aula.css?v=1">
+  <script defer src="../assets/vendor/katex/katex.min.js?v=1"></script>
+  <script defer src="../assets/vendor/katex/mhchem.min.js?v=1"></script>
+  <script defer src="../assets/vendor/katex/auto-render.min.js?v=1"></script>
+  <script defer src="../assets/js/aula.js?v=1"></script>
+</head>
+<body>
+  <!-- Ao mover uma cópia para aulas/<serie>/, ajuste os caminhos dos recursos. -->
+  <main class="deck" aria-label="Slides de Química">
+    <!-- Uma seção por slide. Defina a duração no main quando planejar uma aula completa. -->
+    <section class="slide s-cover" aria-label="Capa">
+      <div class="slide-inner">
+        <p class="contexto">Química · 1ª série do ensino médio</p>
+        <h1>Funções inorgânicas</h1>
+        <p class="subtitulo">Ácidos e bases em água</p>
+        <p class="credito">Prof. Luel Maximiano · Sedu ES</p>
+        <p class="nota">Modelo de apresentação offline</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Pergunta de abertura">
+      <div class="slide-inner">
+        <p class="contexto">Para começar</p>
+        <h2>O que muda quando uma substância entra em contato com a água?</h2>
+        <p>Imagine duas soluções transparentes, uma ácida e outra básica. Que diferença você procuraria entre as partículas dissolvidas?</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Objetivos">
+      <div class="slide-inner">
+        <h2>Objetivos</h2>
+        <ul>
+          <li>Distinguir ácidos e bases em água pelo modelo de Arrhenius.</li>
+          <li>Reconhecer os íons produzidos em uma equação química.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Ácidos e bases de Arrhenius">
+      <div class="slide-inner">
+        <h2>O que distingue as duas soluções?</h2>
+        <div class="comparacao">
+          <article class="cartao">
+            <h3>Ácido de Arrhenius</h3>
+            <p>Em água, aumenta a concentração de íons hidrônio, \(\ce{H3O+}\).</p>
+          </article>
+          <article class="cartao">
+            <h3>Base de Arrhenius</h3>
+            <p>Em água, aumenta a concentração de íons hidróxido, \(\ce{OH-}\).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Exemplo guiado de ionização">
+      <div class="slide-inner">
+        <h2>Cloreto de hidrogênio em água</h2>
+        <p>Observe os produtos da reação.</p>
+        <!-- Cada .frag aparece em um avanço separado. -->
+        <div class="formula frag">\[\ce{HCl + H2O -> H3O+ + Cl-}\]</div>
+        <p class="frag">A água recebe um próton do HCl e forma hidrônio. O outro íon produzido é o cloreto.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Exercício de identificação">
+      <div class="slide-inner">
+        <p class="contexto">Exercício</p>
+        <h2 id="questao">Qual íon identifica a solução como básica?</h2>
+        <p>Em água, o hidróxido de sódio se separa em \(\ce{Na+}\) e \(\ce{OH-}\).</p>
+        <!-- data-correct marca a resposta. A turma pode escolher antes da revelação. -->
+        <div class="quiz">
+          <div class="opcoes" role="group" aria-labelledby="questao">
+            <button class="opt" type="button" aria-pressed="false">Íon sódio</button>
+            <button class="opt" type="button" aria-pressed="false" data-correct>Íon hidróxido</button>
+            <button class="opt" type="button" aria-pressed="false">Íon hidrônio</button>
+          </div>
+          <button class="reveal" type="button" aria-controls="resposta" aria-expanded="false">Revelar resposta</button>
+          <div class="resposta" aria-live="polite">
+            <p class="answer" id="resposta" hidden><strong>Íon hidróxido.</strong> O aumento da concentração de \(\ce{OH-}\) caracteriza a solução básica.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controles" aria-label="Controles da apresentação">
+    <button id="inicio" type="button" aria-label="Ir para o primeiro slide">Início</button>
+    <div class="paginacao">
+      <button id="anterior" type="button" aria-label="Voltar um slide">‹</button>
+      <output id="count" aria-live="polite" aria-atomic="true"></output>
+      <button id="proximo" type="button" aria-label="Avançar">›</button>
+    </div>
+    <button id="tela-cheia" type="button" aria-pressed="false">Tela cheia</button>
+  </nav>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</body>
+</html>
