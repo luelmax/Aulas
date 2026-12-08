@@ -8,6 +8,12 @@ No navegador, acesse [Aulas de Química](https://luelmax.github.io/Aulas/). Para
 
 O GitHub Pages serve a raiz da branch `main`. O arquivo `.nojekyll` mantém a publicação como arquivos estáticos.
 
+O planejamento curricular fica em `planejamento.html`, com tópicos das três séries organizados por trimestre. Edite os planos em `assets/data/conteudos.js`. Para ver a correspondência com o PDF da Sedu ES e os critérios de divisão, consulte [a referência curricular](docs/ia/06-curriculo.md).
+
+## Primeira aula de Funções inorgânicas
+
+Abra a aula **Ácidos e bases em água** pelo catálogo ou pelo arquivo [aulas/1-serie/acidos-e-bases-em-agua.html](aulas/1-serie/acidos-e-bases-em-agua.html). A aula tem dois períodos sugeridos, uma simulação de partículas, perguntas com devolutiva, atividade em grupo e bilhete de saída. Em [atividades/1-serie/](atividades/1-serie/), estão a ficha do estudante e o roteiro com gabarito do professor. A fonte dos materiais é [materiais/fontes/acidos-e-bases-em-agua.py](materiais/fontes/acidos-e-bases-em-agua.py), que gera os PDFs com ReportLab.
+
 ## Modelo offline
 
 Extraia o pacote inteiro e abra `aulas/modelo-de-aula.html` com dois cliques. Mantenha as pastas `aulas` e `assets` juntas. Nenhum servidor, instalação ou acesso à internet é necessário.

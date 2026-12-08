@@ -15,3 +15,9 @@ Use `.quiz` com botões `.opt` dentro de um grupo identificado por `aria-label` 
 Use `\( … \)` para fórmulas no texto e `\[ … \]` para fórmulas destacadas. `\ce{Ca(OH)2}` usa a extensão mhchem para notação química. Em uma simulação, `window.tex(elemento, latex, alternativo)` aceita um texto alternativo para falhas do renderizador.
 
 O KaTeX 0.19.1 veio da [distribuição oficial no npm](https://www.npmjs.com/package/katex/v/0.19.1), com sua [licença](../../assets/vendor/katex/LICENSE) e as [licenças e os créditos das fontes](../../assets/vendor/katex/FONTS-LICENSE). O pacote inclui os arquivos CSS, JS, auto-render, mhchem e as fontes usados pelo modelo. Preserve os avisos existentes ao atualizar.
+
+## Simulações
+
+| Arquivo | Ativação e controles | Modelo |
+| --- | --- | --- |
+| assets/js/sims/particulas-em-agua.js | Contêiner [data-particulas]; canvas [data-particulas-cena]; controles de amostra, quantidade e estado antes/em água. | Compara ionização de HCl, dissociação de NaOH e NaCl e dissolução molecular da sacarose. A leitura textual acompanha o canvas. |

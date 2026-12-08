@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Planejamento de aulas de Química por série e trimestre, baseado nas Orientações Curriculares da Sedu ES de 2026.">
+  <title>Planejamento de Química · Sedu ES</title>
+  <link rel="stylesheet" href="assets/css/tema.css?v=1">
+  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="stylesheet" href="assets/css/planejamento.css?v=1">
+  <script defer src="assets/data/conteudos.js?v=2"></script>
+  <script defer src="assets/js/planejamento.js?v=2"></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="largura assinatura">
+      <a href="index.html">Aulas de Química</a>
+      <span>Prof. Luel Maximiano · Sedu ES</span>
+    </div>
+  </header>
+  <main class="largura inicio planejamento">
+    <header class="apresentacao">
+      <p class="serie">Ensino médio · Sedu ES · 2026</p>
+      <h1>Planejamento por série</h1>
+      <p class="introducao">Abra cada aula para consultar os tópicos, a pergunta de abertura e a verificação de aprendizagem.</p>
+    </header>
+    <div class="filtro">
+      <label for="serie">Série</label>
+      <select id="serie">
+        <option value="1">1ª série</option>
+        <option value="2">2ª série</option>
+        <option value="3">3ª série</option>
+      </select>
+      <p id="resumo" aria-live="polite"></p>
+    </div>
+    <nav class="trimestres" aria-label="Ir para um trimestre">
+      <a href="#trimestre-1">1º trimestre</a>
+      <a href="#trimestre-2">2º trimestre</a>
+      <a href="#trimestre-3">3º trimestre</a>
+    </nav>
+    <noscript><p>Ative o JavaScript do navegador para ver o planejamento. Todos os arquivos podem ser usados offline.</p></noscript>
+    <div id="planejamento"></div>
+    <footer class="referencia">
+      <p>Referência curricular: Sedu ES, <cite>Orientações Curriculares 2026 — Química, Ensino Médio Diurno</cite>, p. 12–24, 26–39 e 41–46.</p>
+      <p>A divisão em aulas é uma proposta. A duração e as retomadas podem ser ajustadas à turma.</p>
+    </footer>
+  </main>
+</body>
+</html>

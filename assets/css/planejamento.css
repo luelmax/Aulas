@@ -1,0 +1,47 @@
+.planejamento h1 { font-size: clamp(2rem, 5vw, 3.85rem); }
+.planejamento .apresentacao { padding: clamp(1.1rem, 3.5vw, 2.4rem); }
+.planejamento .introducao { max-width: 56ch; }
+.planejamento h2 { font-size: clamp(1.65rem, 3.4vw, 2.45rem); }
+.planejamento h3 { margin: .9rem 0 .55rem; font-size: clamp(1.1rem, 2vw, 1.4rem); }
+.plano-trimestre { margin-top: 2rem; padding-top: .65rem; border-top: 1px solid var(--borda); scroll-margin-top: 1rem; }
+.plano-unidade + .plano-unidade { margin-top: 1.25rem; }
+.filtro, .trimestres { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.filtro label { font-weight: 700; }
+.filtro select {
+  min-height: 2.75rem;
+  padding: .35rem .65rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--acento);
+  border-radius: .5rem;
+  font: inherit;
+}
+.filtro p, .referencia { color: var(--secundaria); }
+.trimestres { margin-top: .7rem; }
+.trimestres a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+.planejamento a, .assinatura a { color: var(--acento); text-underline-offset: .15em; }
+.plano-aula {
+  margin-block: .5rem;
+  background: var(--paper);
+  border: 1px solid var(--borda);
+  border-radius: .65rem;
+}
+.plano-aula summary { cursor: pointer; padding: .72rem .9rem; font-weight: 700; }
+.plano-aula[open] summary { border-bottom: 1px solid var(--borda); }
+.plano-aula :focus-visible, .planejamento select:focus-visible, .planejamento a:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+.desdobramento { padding: .8rem .9rem 1rem; }
+.desdobramento p + p, .desdobramento ul + p { margin-top: .55rem; }
+.desdobramento ul { margin: .25rem 0 .55rem; padding-inline-start: 1.25rem; }
+.abertura-aula { color: var(--investigacao-ink); background: var(--investigacao-fundo); padding: .5rem .65rem; border-inline-start: 3px solid var(--investigacao); }
+.habilidades { color: var(--secundaria); font-size: .9rem; overflow-wrap: anywhere; }
+.referencia { margin-top: 2rem; padding-top: .85rem; border-top: 1px solid var(--borda); font-size: .9rem; }
+.referencia p + p { margin-top: .35rem; }
+
+@media print {
+  .cabecalho, .filtro, .trimestres { display: none; }
+  .largura { width: 100%; }
+  .plano-aula { break-inside: avoid; }
+}

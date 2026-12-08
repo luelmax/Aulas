@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aula interativa de Química sobre ácidos e bases em água, modelo de Arrhenius, ionização e dissociação.">
+  <title>Ácidos e bases em água · Funções inorgânicas</title>
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/tema.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/aula.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/acidos-e-bases-em-agua.css?v=1">
+  <script defer src="../../assets/vendor/katex/katex.min.js?v=1"></script>
+  <script defer src="../../assets/vendor/katex/mhchem.min.js?v=1"></script>
+  <script defer src="../../assets/vendor/katex/auto-render.min.js?v=1"></script>
+  <script defer src="../../assets/js/aula.js?v=1"></script>
+  <script defer src="../../assets/js/sims/particulas-em-agua.js?v=1"></script>
+</head>
+<body>
+  <main class="deck deck-acidos" aria-label="Aula Ácidos e bases em água" data-duracao-min="100" data-periodos="2">
+    <section class="slide s-cover" aria-label="Capa">
+      <div class="slide-inner">
+        <p class="contexto">Química · 1ª série · 3º trimestre</p>
+        <h1>Ácidos e bases em água</h1>
+        <p class="subtitulo">Funções inorgânicas · Aula 1</p>
+        <p class="credito">Prof. Luel Maximiano · Sedu ES</p>
+        <p class="nota">2 períodos sugeridos de 50 min · EM13CNT101 e EM13CNT104QUI/ES</p>
+        <div class="acoes-aula">
+          <a href="#2">Começar o 1º período</a>
+          <a href="#14">Ir para o 2º período</a>
+          <a href="../../atividades/1-serie/acidos-e-bases-em-agua-ficha.pdf">Ficha do estudante (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" aria-label="Pergunta de abertura">
+      <div class="slide-inner">
+        <p class="contexto">1º período · O que acontece em água?</p>
+        <h2>Duas soluções transparentes podem ter íons diferentes?</h2>
+        <p class="pista">Duas amostras têm aparência igual e ambas conduzem corrente elétrica. Uma é ácida e a outra é básica.</p>
+        <p>Em dupla, formule uma hipótese. Que informação permitiria distinguir as amostras?</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Objetivos de aprendizagem">
+      <div class="slide-inner">
+        <h2>O que vamos explicar</h2>
+        <ul>
+          <li>Reconhecer os íons que caracterizam soluções ácidas e básicas.</li>
+          <li>Distinguir <strong>ionização</strong> de <strong>dissociação</strong> usando o modelo de partículas.</li>
+          <li>Ler e justificar equações verificando átomos, cargas e estados físicos.</li>
+          <li>Relacionar as partículas em solução às evidências que podemos observar.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Panorama das funções inorgânicas">
+      <div class="slide-inner">
+        <h2>Quatro famílias em estudo</h2>
+        <div class="quadros-funcoes">
+          <article class="cartao cartao-acido"><h3>Ácidos</h3><p>Exemplo em água · ácido clorídrico, \(\ce{HCl(aq)}\).</p></article>
+          <article class="cartao cartao-base"><h3>Bases</h3><p>Exemplo · hidróxido de sódio, \(\ce{NaOH}\).</p></article>
+          <article class="cartao"><h3>Sais</h3><p>Exemplo · cloreto de sódio, \(\ce{NaCl}\).</p></article>
+          <article class="cartao"><h3>Óxidos</h3><p>Exemplo · dióxido de carbono, \(\ce{CO2}\).</p></article>
+        </div>
+        <p class="nota-curta">Hoje, a classificação de ácidos e bases será feita pelo comportamento em água.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Retomada sobre íons">
+      <div class="slide-inner">
+        <h2>Antes da reação, o que é um íon?</h2>
+        <div class="comparacao">
+          <article class="cartao"><h3>Cátion</h3><p>Íon com carga positiva, como \(\ce{Na+}\) e \(\ce{H3O+}\).</p></article>
+          <article class="cartao"><h3>Ânion</h3><p>Íon com carga negativa, como \(\ce{Cl-}\) e \(\ce{OH-}\).</p></article>
+        </div>
+        <p>Em uma equação, o sobrescrito mostra a carga da partícula e \(\mathrm{(aq)}\) indica que ela está em meio aquoso.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Modelo de Arrhenius">
+      <div class="slide-inner">
+        <p class="contexto">Modelo de Arrhenius</p>
+        <h2>Qual íon caracteriza cada meio?</h2>
+        <div class="comparacao">
+          <article class="cartao cartao-acido"><h3>Ácido em água</h3><p>Aumenta a concentração de íons <strong>hidrônio</strong>, \(\ce{H3O+}\).</p></article>
+          <article class="cartao cartao-base"><h3>Base em água</h3><p>Aumenta a concentração de íons <strong>hidróxido</strong>, \(\ce{OH-}\).</p></article>
+        </div>
+        <p class="nota-curta">O modelo de Arrhenius descreve soluções aquosas. Os dois íons podem coexistir em solução.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Hidrônio e o papel da água">
+      <div class="slide-inner">
+        <h2>Por que escrevemos H<sub>3</sub>O<sup>+</sup>?</h2>
+        <div class="comparacao">
+          <article class="cartao"><h3>\(\ce{H+}\) é uma abreviação</h3><p>Em água, o próton está associado a moléculas de água.</p></article>
+          <article class="cartao cartao-acido"><h3>\(\ce{H3O+}\) explicita a água</h3><p>Uma molécula de água que recebe um próton forma o íon hidrônio.</p></article>
+        </div>
+        <div class="formula">\[\ce{H2O + H+ -> H3O+}\]</div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Exemplo guiado de ionização do HCl">
+      <div class="slide-inner">
+        <p class="contexto">Exemplo guiado · Ionização</p>
+        <h2>O que se forma quando HCl entra em água?</h2>
+        <p>Comece pelos reagentes. O cloreto de hidrogênio é molecular e reage com a água.</p>
+        <div class="formula equacao-em-partes frag">
+          <span>\(\ce{HCl(g) + H2O(l)}\)</span>
+          <span>\(\longrightarrow \ce{H3O+(aq) + Cl-(aq)}\)</span>
+        </div>
+        <p class="frag">O HCl transfere um próton à água. Formam-se o <strong>hidrônio</strong> e o <strong>cloreto</strong>.</p>
+        <p class="nota-curta frag">Confira. Há 3 H, 1 O e 1 Cl de cada lado. A carga total continua zero.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Exemplo guiado de dissociação do NaOH">
+      <div class="slide-inner">
+        <p class="contexto">Exemplo guiado · Dissociação</p>
+        <h2>O que se separa quando NaOH se dissolve?</h2>
+        <p>No sólido iônico já existem íons sódio e hidróxido, organizados em um cristal.</p>
+        <div class="formula frag">\[\ce{NaOH(s) -> Na+(aq) + OH-(aq)}\]</div>
+        <p class="frag">A água separa e envolve esses íons. O <strong>hidróxido</strong> caracteriza o meio básico.</p>
+        <p class="nota-curta frag">A água é o solvente. Por isso, ela pode ser indicada sobre a seta em vez de aparecer como reagente consumido.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Coeficientes e cargas em hidróxidos">
+      <div class="slide-inner">
+        <h2>Por que aparecem dois íons OH<sup>−</sup>?</h2>
+        <p>Veja a representação da porção de hidróxido de cálcio que se dissolve.</p>
+        <div class="formula">\[\ce{Ca(OH)2(s) -> Ca^2+(aq) + 2 OH-(aq)}\]</div>
+        <div class="comparacao">
+          <article class="cartao"><h3>Índice</h3><p>O 2 fora dos parênteses conta dois grupos OH na fórmula.</p></article>
+          <article class="cartao"><h3>Coeficiente</h3><p>O 2 antes de \(\ce{OH-}\) conta dois íons separados. As cargas \(+2-1-1\) somam zero.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Comparação entre ionização e dissociação">
+      <div class="slide-inner">
+        <h2>Formar íons ou separar íons?</h2>
+        <div class="comparacao">
+          <article class="cartao cartao-acido"><h3>HCl · Ionização</h3><p>Uma molécula de HCl reage com a água e dá origem a \(\ce{H3O+}\) e \(\ce{Cl-}\).</p></article>
+          <article class="cartao cartao-base"><h3>NaOH · Dissociação</h3><p>Os íons \(\ce{Na+}\) e \(\ce{OH-}\), presentes no cristal, se separam na água.</p></article>
+        </div>
+        <p class="pista">Para distinguir os processos, pergunte de onde vieram os íons que aparecem nos produtos.</p>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" aria-label="Pergunta com devolutiva sobre dissociação">
+      <div class="slide-inner">
+        <p class="contexto">Verificação rápida</p>
+        <h2 id="questao-1">Que processo ocorre com KOH ao se dissolver?</h2>
+        <div class="formula">\[\ce{KOH(s) -> K+(aq) + OH-(aq)}\]</div>
+        <div class="quiz">
+          <div class="opcoes" role="group" aria-labelledby="questao-1">
+            <button class="opt" type="button" aria-pressed="false">Ionização</button>
+            <button class="opt" type="button" aria-pressed="false" data-correct>Dissociação</button>
+            <button class="opt" type="button" aria-pressed="false">Formação de hidrônio</button>
+          </div>
+          <button class="reveal" type="button" aria-controls="resposta-1" aria-expanded="false">Revelar resposta</button>
+          <div class="resposta" aria-live="polite"><p class="answer" id="resposta-1" hidden><strong>Dissociação.</strong> Os íons potássio e hidróxido que aparecem na água já faziam parte do sólido.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" aria-label="Encerramento do primeiro período">
+      <div class="slide-inner">
+        <p class="contexto">Fim do 1º período</p>
+        <h2>Duas frases para fechar</h2>
+        <ol class="passos">
+          <li>O HCl em água produz hidrônio porque…</li>
+          <li>O NaOH em água fornece hidróxido quando…</li>
+        </ol>
+        <p class="pista">Use as expressões <strong>reage com a água</strong> e <strong>separa os íons do cristal</strong> para tornar as frases diferentes.</p>
+      </div>
+    </section>
+
+    <section class="slide s-cover" aria-label="Início do segundo período">
+      <div class="slide-inner">
+        <p class="contexto">2º período · Como sabemos?</p>
+        <h2>Das partículas às evidências</h2>
+        <p class="subtitulo">Compare o que se dissolve, o que forma íons e o que um indicador permite concluir.</p>
+        <p class="pista">Retome a hipótese das duas amostras transparentes. O teste de condutividade responde à nossa pergunta?</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Simulação de partículas em água">
+      <div class="slide-inner">
+        <p class="contexto">Simulação · Modelo de partículas</p>
+        <h2>O que muda quando o soluto entra em água?</h2>
+        <div class="sim-particulas" data-particulas>
+          <canvas aria-label="Esquema das partículas antes da dissolução ou em água" data-particulas-cena></canvas>
+          <div class="sim-controles">
+            <div>
+              <label for="amostra">Amostra</label>
+              <select id="amostra" data-particulas-amostra>
+                <option value="hcl">Cloreto de hidrogênio (HCl)</option>
+                <option value="naoh">Hidróxido de sódio (NaOH)</option>
+                <option value="nacl">Cloreto de sódio (NaCl)</option>
+                <option value="sacarose">Sacarose</option>
+              </select>
+            </div>
+            <div>
+              <label for="quantidade">Unidades representadas <output for="quantidade" data-particulas-quantidade-leitura>2</output></label>
+              <input id="quantidade" type="range" min="1" max="4" value="2" data-particulas-quantidade>
+            </div>
+            <button type="button" data-particulas-mostrar aria-pressed="false">Mostrar em água</button>
+            <p data-particulas-leitura aria-live="polite">Antes do contato com a água.</p>
+          </div>
+        </div>
+        <p class="nota-curta">Esquema fora de escala. A água do solvente foi omitida, exceto na reação com HCl.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Dissolução e condutividade">
+      <div class="slide-inner">
+        <h2>Toda substância dissolvida forma íons?</h2>
+        <div class="comparacao">
+          <article class="cartao"><h3>Cloreto de sódio</h3><p>Em água, separa-se em \(\ce{Na+}\) e \(\ce{Cl-}\). Os íons móveis permitem a condução de corrente.</p></article>
+          <article class="cartao"><h3>Sacarose</h3><p>Dissolve-se como moléculas neutras. Sua dissolução não fornece íons ao meio.</p></article>
+        </div>
+        <p>Ácidos, bases e sais podem produzir soluções condutoras. Um teste de corrente, sozinho, indica a presença de portadores de carga.</p>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" aria-label="Pergunta sobre condutividade">
+      <div class="slide-inner">
+        <p class="contexto">Volta à pergunta de abertura</p>
+        <h2 id="questao-2">Uma solução conduz corrente. O que podemos concluir?</h2>
+        <div class="quiz">
+          <div class="opcoes" role="group" aria-labelledby="questao-2">
+            <button class="opt" type="button" aria-pressed="false">A solução é ácida</button>
+            <button class="opt" type="button" aria-pressed="false">A solução é básica</button>
+            <button class="opt" type="button" aria-pressed="false" data-correct>Há íons móveis na solução</button>
+          </div>
+          <button class="reveal" type="button" aria-controls="resposta-2" aria-expanded="false">Revelar resposta</button>
+          <div class="resposta" aria-live="polite"><p class="answer" id="resposta-2" hidden><strong>Há íons móveis.</strong> Ácidos, bases e sais podem conduzir em solução. Precisamos de outro dado para distinguir a acidez da basicidade.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Indicadores ácido-base">
+      <div class="slide-inner">
+        <h2>Que evidência ajuda a distinguir as amostras?</h2>
+        <p>Um <strong>indicador ácido-base</strong> muda de cor conforme a faixa de acidez do meio. No papel de tornassol, o padrão de mudança ajuda na classificação.</p>
+        <div class="comparacao">
+          <article class="cartao cartao-acido"><h3>Meio ácido</h3><p>O tornassol azul fica vermelho.</p></article>
+          <article class="cartao cartao-base"><h3>Meio básico</h3><p>O tornassol vermelho fica azul.</p></article>
+        </div>
+        <p class="nota-curta">O indicador dá uma faixa aproximada. Nesta aula, as observações são fornecidas na atividade.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Força e concentração">
+      <div class="slide-inner">
+        <h2>Ácido forte é o mesmo que ácido concentrado?</h2>
+        <div class="comparacao">
+          <article class="cartao cartao-acido"><h3>Força</h3><p>Refere-se à tendência de ionizar em água. O HCl ioniza quase totalmente. O ácido acético do vinagre ioniza parcialmente.</p></article>
+          <article class="cartao"><h3>Concentração</h3><p>Refere-se à quantidade de soluto em certo volume de solução. É possível preparar uma solução diluída de um ácido forte.</p></article>
+        </div>
+        <p class="nota-curta">No ácido fraco, coexistem moléculas do ácido e íons. A condução, sozinha, não mede a força.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Acidez, basicidade e pH">
+      <div class="slide-inner">
+        <p class="contexto">Ponte para a aula de pH</p>
+        <h2>Compare as concentrações dos dois íons</h2>
+        <div class="tres-cartoes">
+          <article class="cartao cartao-acido"><h3>Meio ácido</h3><p>\([\ce{H3O+}] > [\ce{OH-}]\)</p></article>
+          <article class="cartao"><h3>Meio neutro</h3><p>\([\ce{H3O+}] = [\ce{OH-}]\)</p></article>
+          <article class="cartao cartao-base"><h3>Meio básico</h3><p>\([\ce{H3O+}] < [\ce{OH-}]\)</p></article>
+        </div>
+        <p>Os colchetes indicam concentração. Mantidas as condições, maior concentração de hidrônio corresponde a menor pH.</p>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" aria-label="Atividade em grupo sobre evidências">
+      <div class="slide-inner">
+        <p class="contexto">Atividade em grupo · 12 min</p>
+        <h2>Três amostras, duas pistas</h2>
+        <div class="tabela-rolagem" tabindex="0" aria-label="Tabela de observações das amostras">
+          <table class="tabela-aula">
+            <caption>Observações de um caso didático</caption>
+            <thead><tr><th scope="col">Amostra</th><th scope="col">Conduz?</th><th scope="col">Tornassol</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td>Sim</td><td>Azul fica vermelho.</td></tr>
+              <tr><th scope="row">B</th><td>Sim</td><td>Vermelho fica azul.</td></tr>
+              <tr><th scope="row">C</th><td>Sim</td><td>Os dois papéis mantêm suas cores.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Classifiquem A e B, indiquem o íon característico de cada uma e expliquem o que falta para classificar C com segurança.</p>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" aria-label="Discussão da atividade em grupo">
+      <div class="slide-inner">
+        <p class="contexto">Discussão em grupo</p>
+        <h2>O que cada pista permite concluir?</h2>
+        <ul>
+          <li><strong>A é ácida.</strong> O tornassol azul fica vermelho. O íon característico é o hidrônio.</li>
+          <li><strong>B é básica.</strong> O tornassol vermelho fica azul. O íon característico é o hidróxido.</li>
+          <li><strong>C é inconclusiva com esses dados.</strong> A condução indica íons móveis. Uma solução de sal pode explicar o resultado; uma medida de pH ajudaria a confirmar a classificação.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" aria-label="Pergunta sobre a carga do íon hidróxido">
+      <div class="slide-inner">
+        <p class="contexto">Verificação rápida</p>
+        <h2 id="questao-3">Qual registro representa a porção dissolvida de Ca(OH)<sub>2</sub>?</h2>
+        <div class="quiz">
+          <div class="opcoes" role="group" aria-labelledby="questao-3">
+            <button class="opt" type="button" aria-pressed="false">\(\ce{Ca^2+ + OH-}\)</button>
+            <button class="opt" type="button" aria-pressed="false" data-correct>\(\ce{Ca^2+ + 2 OH-}\)</button>
+            <button class="opt" type="button" aria-pressed="false">\(\ce{Ca+ + 2 OH-}\)</button>
+          </div>
+          <button class="reveal" type="button" aria-controls="resposta-3" aria-expanded="false">Revelar resposta</button>
+          <div class="resposta" aria-live="polite"><p class="answer" id="resposta-3" hidden><strong>Um íon cálcio e dois íons hidróxido.</strong> Assim são conservados os átomos e a carga total é zero.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Síntese da aula">
+      <div class="slide-inner">
+        <h2>Como classificar uma solução?</h2>
+        <div class="tres-cartoes">
+          <article class="cartao cartao-acido"><h3>Identifique o íon</h3><p>Hidrônio indica acidez quando sua concentração supera a de hidróxido. O inverso indica basicidade.</p></article>
+          <article class="cartao"><h3>Explique a origem</h3><p>A ionização forma íons. A dissociação separa íons que já existiam no sólido iônico.</p></article>
+          <article class="cartao cartao-base"><h3>Use a evidência adequada</h3><p>Corrente indica íons móveis. Indicador ou medida de pH ajuda a classificar o meio.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" aria-label="Bilhete de saída">
+      <div class="slide-inner">
+        <p class="contexto">Bilhete de saída · Individual</p>
+        <h2>Mostre o que consegue explicar</h2>
+        <ol class="passos">
+          <li>Escreva a equação de HCl com água e circule o íon que caracteriza o meio ácido.</li>
+          <li>Explique, em uma frase, por que o NaCl em água pode conduzir corrente sem se comportar como o NaOH.</li>
+        </ol>
+        <div class="acoes-aula">
+          <a href="../../atividades/1-serie/acidos-e-bases-em-agua-ficha.pdf">Ficha do estudante (PDF)</a>
+          <a href="../../planejamento.html">Voltar ao planejamento</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controles" aria-label="Controles da apresentação">
+    <button id="inicio" type="button" aria-label="Ir para o primeiro slide">Início</button>
+    <div class="paginacao">
+      <button id="anterior" type="button" aria-label="Voltar um slide">‹</button>
+      <output id="count" aria-live="polite" aria-atomic="true"></output>
+      <button id="proximo" type="button" aria-label="Avançar">›</button>
+    </div>
+    <button id="tela-cheia" type="button" aria-pressed="false">Tela cheia</button>
+  </nav>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</body>
+</html>

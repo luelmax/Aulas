@@ -16,7 +16,7 @@ Este projeto atende estudantes do ensino médio da Sedu ES. As aulas devem funci
 - `aulas/modelo-de-aula.html` demonstra como montar uma aula à mão. As aulas ficam em `aulas/<serie>/` e suas fontes em `aulas/fontes/`.
 - `assets/css/`, `assets/js/` e `assets/vendor/` contêm os recursos locais do site. As simulações ficam em `assets/js/sims/`.
 - `atividades/<serie>/` recebe materiais e `materiais/fontes/` suas fontes. `ferramentas/` recebe os scripts de autoria e revisão.
-- `docs/ia/` registra as decisões didáticas, o visual e as fontes. O catálogo de aulas será implementado na Fase 5.
+- `docs/ia/` registra as decisões didáticas, o visual e as fontes. `planejamento.html` exibe a proposta curricular de `assets/data/conteudos.js`.
 
 ## Quando ler cada guia
 
@@ -27,7 +27,7 @@ Este projeto atende estudantes do ensino médio da Sedu ES. As aulas devem funci
 | `docs/ia/02-identidade-visual.md` | Ao alterar paleta, fontes ou ilustrações. |
 | `docs/ia/04-pipeline-aula.md` (Fase 4) | Ao gerar e testar aulas. |
 | `docs/ia/05-materiais.md` (Fase 6) | Ao preparar materiais imprimíveis. |
-| `docs/ia/06-curriculo.md` (Fase 5) | Ao vincular séries, tópicos e habilidades. |
+| `docs/ia/06-curriculo.md` | Ao vincular séries, tópicos e habilidades. |
 | `docs/ia/07-publicacao.md` e `08-checklist-revisao.md` (Fase 4) | Antes de publicar uma aula. |
 
 ## Fluxo de autoria
@@ -35,3 +35,9 @@ Este projeto atende estudantes do ensino médio da Sedu ES. As aulas devem funci
 Localize o tópico e confira as habilidades. Planeje objetivos, tempo e atividades com o professor. Verifique e anote as fontes, escreva a aula e crie figuras ou simulações pertinentes. Produza os materiais, calcule os gabaritos e teste o arquivo offline em projetor e celular. Revise as capturas, registre o tópico e atualize a versão dos recursos antes de publicar.
 
 Mostre ao professor o resultado de cada fase. Confirme com ele mudanças na estrutura, na identidade visual e na ordem dos conteúdos. Explique em uma frase cada decisão pedagógica que possa suscitar dúvidas.
+
+## Publicação de atualizações
+
+Ao criar ou atualizar conteúdo ou código deste site, valide a alteração e faça o commit no clone local de `luelmax/Aulas`. Envie o commit à branch `main` e confirme que o GitHub Pages serviu a nova versão. O professor já autorizou esse fluxo para as próximas atualizações.
+
+Se as regras do repositório exigirem um pull request, abra-o e conclua a integração quando o GitHub permitir e as verificações passarem. Use a autenticação disponível no GitHub CLI e solicite a intervenção do professor apenas quando o GitHub exigir uma etapa de autenticação ou aprovação da conta.

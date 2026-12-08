@@ -66,6 +66,8 @@ h2 { font-size: clamp(1.65rem, 3.3vw, 2.6rem); margin-block: 0.4rem 0.65rem; }
 }
 .abrir:hover { color: var(--acento); background: var(--destaque); }
 .abrir:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+.atalho-planejamento { margin-top: .9rem; }
+.atalho-planejamento a { color: var(--acento); font-weight: 650; text-underline-offset: .15em; }
 
 @media (max-width: 36rem) {
   .aula { grid-template-columns: 1fr; }

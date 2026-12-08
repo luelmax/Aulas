@@ -1,0 +1,76 @@
+.deck-acidos .slide-inner {
+  gap: clamp(.65rem, 2vh, 1.25rem);
+  padding-block: clamp(1rem, 4vh, 2.5rem);
+}
+
+.deck-acidos h2 { font-size: clamp(1.85rem, 3.7vw, 3.45rem); text-wrap: balance; }
+.deck-acidos sub, .deck-acidos sup { line-height: 0; }
+.equacao-em-partes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: .3em .45em;
+}
+
+.tres-cartoes, .quadros-funcoes { display: grid; gap: .75rem; }
+.tres-cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.quadros-funcoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.deck-acidos :is(.tres-cartoes, .quadros-funcoes) .cartao { padding: .85rem 1rem; }
+.nota-curta { font-size: clamp(.92rem, 2.2vh, 1.08rem); color: var(--secundaria); }
+.passos { margin: 0; padding-inline-start: 1.25em; }
+.acoes-aula { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.acoes-aula a {
+  color: var(--acento);
+  background: var(--paper);
+  border: 1px solid var(--borda);
+  border-radius: .5rem;
+  padding: .5rem .75rem;
+  font-size: 1rem;
+  font-weight: 650;
+  text-underline-offset: .17em;
+}
+.deck-acidos :is(a, select, input, .tabela-rolagem):focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+.sim-particulas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(15rem, 1fr);
+  align-items: start;
+  gap: .9rem;
+}
+.sim-particulas canvas {
+  display: block;
+  width: 100%;
+  height: clamp(11rem, 33vh, 16rem);
+  border-radius: var(--raio);
+  background: var(--paper);
+  border: 1px solid var(--borda);
+  touch-action: pan-y;
+}
+.sim-controles { display: grid; gap: .65rem; font-size: 1rem; }
+.sim-controles label { display: block; font-weight: 700; }
+.sim-controles select {
+  width: 100%; min-height: 2.75rem; margin-top: .1rem; padding: .3rem .5rem;
+  color: var(--ink); background: var(--paper); border: 1px solid var(--borda);
+  border-radius: .4rem; font: inherit;
+}
+.sim-controles output { margin-inline-start: .3em; color: var(--acento); }
+.sim-controles input { width: 100%; min-height: 1.6rem; accent-color: var(--acento); margin: 0; }
+.sim-controles button { justify-self: start; }
+.sim-controles p { color: var(--secundaria); }
+
+.tabela-rolagem { overflow-x: auto; }
+.tabela-aula { width: 100%; border-collapse: collapse; font-size: clamp(.95rem, 2.45vh, 1.18rem); }
+.tabela-aula caption { text-align: left; font-weight: 700; margin-bottom: .25rem; }
+.tabela-aula :is(th, td) { border: 1px solid var(--investigacao-borda); padding: .42rem .6rem; text-align: left; }
+.tabela-aula tbody { background: var(--paper); }
+
+@media (max-width: 700px) {
+  .deck-acidos .slide-inner { padding-block: 1.25rem 2rem; }
+  .deck-acidos .formula { font-size: clamp(1rem, 4.5vw, 1.25rem); }
+  .deck-acidos :is(.tres-cartoes, .quadros-funcoes, .sim-particulas) { grid-template-columns: 1fr; }
+  .sim-particulas canvas { height: 12rem; }
+}
