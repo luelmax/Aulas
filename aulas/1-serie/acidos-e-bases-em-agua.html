@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Aula interativa de Química sobre ácidos e bases em água, modelo de Arrhenius, ionização e dissociação.">
-  <title>Ácidos e bases em água · Funções inorgânicas</title>
+  <title>Funções inorgânicas · Ácidos e bases</title>
   <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=1">
   <link rel="stylesheet" href="../../assets/css/tema.css?v=1">
   <link rel="stylesheet" href="../../assets/css/aula.css?v=2">
-  <link rel="stylesheet" href="../../assets/css/acidos-e-bases-em-agua.css?v=1">
+  <link rel="stylesheet" href="../../assets/css/acidos-e-bases-em-agua.css?v=2">
   <script defer src="../../assets/vendor/katex/katex.min.js?v=1"></script>
   <script defer src="../../assets/vendor/katex/mhchem.min.js?v=1"></script>
   <script defer src="../../assets/vendor/katex/auto-render.min.js?v=1"></script>
@@ -16,173 +16,129 @@
   <script defer src="../../assets/js/sims/particulas-em-agua.js?v=1"></script>
 </head>
 <body>
-  <main class="deck deck-acidos" aria-label="Aula Ácidos e bases em água" data-duracao-min="100" data-periodos="2">
+  <svg class="figuras-definicoes" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs>
+    <symbol id="fig-gota" viewBox="0 0 96 96"><g fill="var(--fig-preenchimento)" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><path d="M48 10c-6 13-26 31-26 49a26 26 0 0 0 52 0C74 41 54 23 48 10Z"/><path d="M34 59c0 8 5 13 12 14" fill="none"/></g></symbol>
+    <symbol id="fig-estomago" viewBox="0 0 96 96"><g fill="var(--fig-preenchimento)" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><path d="M43 12v24c0 7-5 12-12 12-10 0-15 7-15 14v17h12V67c0-6 4-8 9-8 6 0 12 12 25 12 14 0 23-11 23-24 0-13-9-22-20-19-6 2-9 6-10 11-4-2-4-5-4-10V12Z"/><path d="M54 57c8 7 19 3 21-5" fill="none"/></g></symbol>
+    <symbol id="fig-fertilizante" viewBox="0 0 96 96"><g fill="var(--fig-preenchimento)" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><path d="M31 14h34l-5 15c14 11 18 23 18 42 0 8-6 13-14 13H31c-8 0-14-5-14-13 0-19 4-31 18-42Z"/><path d="M34 28h28M48 67V46m0 10c0-10 7-15 15-15 0 8-6 15-15 15Zm0 7c0-9-7-13-14-13 0 8 6 13 14 13Z" fill="none"/></g></symbol>
+    <symbol id="fig-bateria" viewBox="0 0 96 96"><g fill="var(--fig-preenchimento)" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="29" width="76" height="49" rx="7"/><path d="M20 29V19h15v10m25 0V19h15v10M23 54h17m-8.5-8.5v17M58 54h15" fill="none"/><path d="m50 40-7 14h8l-4 13 11-17h-8Z"/></g></symbol>
+    <symbol id="fig-cola" viewBox="0 0 96 96"><g fill="var(--fig-preenchimento)" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><path d="M33 12h30l5 13v49l-5 10H33l-5-10V25Z"/><path d="M31 23h34M29 73h38m-35-7c8-6 21-10 33-9" fill="none"/><path d="M49 35c-3 7-10 10-10 17a9 9 0 0 0 18 0c0-7-6-10-8-17Z"/></g></symbol>
+    <symbol id="fig-sabao" viewBox="0 0 96 96"><g fill="var(--fig-preenchimento)" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="48" width="65" height="34" rx="12"/><path d="M21 65c14 3 34 3 51 0" fill="none"/><circle cx="34" cy="34" r="10"/><circle cx="61" cy="27" r="14"/><circle cx="21" cy="24" r="5"/></g></symbol>
+    <symbol id="fig-tratamento" viewBox="0 0 96 96"><g fill="var(--fig-preenchimento)" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 37v36c0 8 14 13 32 13s32-5 32-13V37Z"/><ellipse cx="48" cy="37" rx="32" ry="12"/><path d="M18 57c6 3 11 4 15 4 7 0 9-6 15-6 7 0 9 6 15 6 5 0 10-1 15-4M43 16h23v-6m-23 6v13" fill="none"/></g></symbol>
+    <symbol id="fig-antiacido" viewBox="0 0 96 96"><g fill="var(--fig-preenchimento)" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><path d="M27 38c0-10 8-12 12-16h18c4 4 12 6 12 16v41c0 5-4 8-8 8H35c-5 0-8-3-8-8Z"/><rect x="37" y="10" width="22" height="14" rx="3"/><path d="M27 49h42v22H27Z"/><path d="M48 53v14m-7-7h14" fill="none"/></g></symbol>
+    <symbol id="fig-limpeza" viewBox="0 0 96 96"><g fill="var(--fig-preenchimento)" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><path d="M53 24v12l12 9c7 6 11 13 11 20v12c0 5-3 8-8 8H31c-5 0-8-4-8-8V59c0-9 4-15 13-23l1-14Z"/><path d="M31 13h42v12H55l-11 8-7-11H31Zm33 13-6 11M33 58h32v13H33Z"/><path d="m80 14 6-3m-7 12h6m-7 6 6 4" fill="none"/></g></symbol>
+    <symbol id="fig-circuito" viewBox="0 0 96 96"><g fill="var(--fig-preenchimento)" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 70h48V34H58m-20 0H24v36Z" fill="none"/><circle cx="48" cy="34" r="12"/><path d="m42 29 12 10m0-10L42 39M35 70h26M43 62v16m9-12v8" fill="none"/></g></symbol>
+    <symbol id="fig-papel" viewBox="0 0 96 96"><g fill="var(--fig-preenchimento)" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"><path d="M26 16h32l13 13v52H26Z"/><path d="M58 16v14h13M35 45h27M35 55h27M35 65h20" fill="none"/></g></symbol>
+  </defs></svg>
+  <main class="deck deck-acidos" aria-label="Aula Ácidos e bases em água" data-duracao-min="150" data-periodos="3">
     <section class="slide s-cover" aria-label="Capa">
-      <div class="slide-inner">
-        <p class="contexto">Química · 1ª série · 3º trimestre</p>
-        <h1>Ácidos e bases em água</h1>
-        <p class="subtitulo">Funções inorgânicas · Aula 1</p>
-        <p class="credito">Prof. Luel Maximiano · Sedu ES</p>
-        <p class="nota">2 períodos sugeridos de 50 min · EM13CNT101 e EM13CNT104QUI/ES</p>
+      <div class="slide-inner capa-ilustrada">
+        <div class="capa-texto">
+          <p class="contexto">Química · 1ª série · 3º trimestre</p>
+          <h1>Funções inorgânicas</h1>
+          <p class="subtitulo">Ácidos e bases</p>
+          <p class="credito">Prof. Luel Maximiano · Sedu ES</p>
+          <p class="nota">Aula 5 · 3 períodos sugeridos de 50 min · EM13CNT101 e EM13CNT104QUI/ES</p>
+        </div>
+        <div class="capa-ions" aria-label="Íons em destaque">
+          <div class="cartao cartao-acido"><strong>H<sub>3</sub>O<sup>+</sup></strong><span>Hidrônio</span></div>
+          <div class="cartao cartao-base"><strong>OH<sup>−</sup></strong><span>Hidróxido</span></div>
+        </div>
         <div class="acoes-aula">
-          <a href="#2">Começar o 1º período</a>
-          <a href="#14">Ir para o 2º período</a>
-          <a href="../../atividades/1-serie/acidos-e-bases-em-agua-ficha.pdf">Ficha do estudante (PDF)</a>
+          <a href="#10">Ácidos</a><a href="#22">Bases</a><a href="#27">Teorias</a><a href="#30">Exercícios</a><a href="#36">Síntese</a>
         </div>
       </div>
     </section>
 
-    <section class="slide s-investigacao" aria-label="Pergunta de abertura">
+    <section class="slide s-investigacao" aria-label="Pergunta investigativa">
       <div class="slide-inner">
-        <p class="contexto">1º período · O que acontece em água?</p>
-        <h2>Duas soluções transparentes podem ter íons diferentes?</h2>
-        <p class="pista">Duas amostras têm aparência igual e ambas conduzem corrente elétrica. Uma é ácida e a outra é básica.</p>
-        <p>Em dupla, formule uma hipótese. Que informação permitiria distinguir as amostras?</p>
-      </div>
-    </section>
+        <h2>O que o limão e o leite de magnésia têm em comum?</h2>
 
-    <section class="slide" aria-label="Objetivos de aprendizagem">
-      <div class="slide-inner">
-        <h2>O que vamos explicar</h2>
-        <ul>
-          <li>Reconhecer os íons que caracterizam soluções ácidas e básicas.</li>
-          <li>Distinguir <strong>ionização</strong> de <strong>dissociação</strong> usando o modelo de partículas.</li>
-          <li>Ler e justificar equações verificando átomos, cargas e estados físicos.</li>
-          <li>Relacionar as partículas em solução às evidências que podemos observar.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="slide" aria-label="Panorama das funções inorgânicas">
-      <div class="slide-inner">
-        <h2>Quatro famílias em estudo</h2>
-        <div class="quadros-funcoes">
-          <article class="cartao cartao-acido"><h3>Ácidos</h3><p>Exemplo em água · ácido clorídrico, \(\ce{HCl(aq)}\).</p></article>
-          <article class="cartao cartao-base"><h3>Bases</h3><p>Exemplo · hidróxido de sódio, \(\ce{NaOH}\).</p></article>
-          <article class="cartao"><h3>Sais</h3><p>Exemplo · cloreto de sódio, \(\ce{NaCl}\).</p></article>
-          <article class="cartao"><h3>Óxidos</h3><p>Exemplo · dióxido de carbono, \(\ce{CO2}\).</p></article>
-        </div>
-        <p class="nota-curta">Hoje, a classificação de ácidos e bases será feita pelo comportamento em água.</p>
-      </div>
-    </section>
-
-    <section class="slide" aria-label="Retomada sobre íons">
-      <div class="slide-inner">
-        <h2>Antes da reação, o que é um íon?</h2>
-        <div class="comparacao">
-          <article class="cartao"><h3>Cátion</h3><p>Íon com carga positiva, como \(\ce{Na+}\) e \(\ce{H3O+}\).</p></article>
-          <article class="cartao"><h3>Ânion</h3><p>Íon com carga negativa, como \(\ce{Cl-}\) e \(\ce{OH-}\).</p></article>
-        </div>
-        <p>Em uma equação, o sobrescrito mostra a carga da partícula e \(\mathrm{(aq)}\) indica que ela está em meio aquoso.</p>
-      </div>
-    </section>
-
-    <section class="slide" aria-label="Modelo de Arrhenius">
-      <div class="slide-inner">
-        <p class="contexto">Modelo de Arrhenius</p>
-        <h2>Qual íon caracteriza cada meio?</h2>
-        <div class="comparacao">
-          <article class="cartao cartao-acido"><h3>Ácido em água</h3><p>Aumenta a concentração de íons <strong>hidrônio</strong>, \(\ce{H3O+}\).</p></article>
-          <article class="cartao cartao-base"><h3>Base em água</h3><p>Aumenta a concentração de íons <strong>hidróxido</strong>, \(\ce{OH-}\).</p></article>
-        </div>
-        <p class="nota-curta">O modelo de Arrhenius descreve soluções aquosas. Os dois íons podem coexistir em solução.</p>
-      </div>
-    </section>
-
-    <section class="slide" aria-label="Hidrônio e o papel da água">
-      <div class="slide-inner">
-        <h2>Por que escrevemos H<sub>3</sub>O<sup>+</sup>?</h2>
-        <div class="comparacao">
-          <article class="cartao"><h3>\(\ce{H+}\) é uma abreviação</h3><p>Em água, o próton está associado a moléculas de água.</p></article>
-          <article class="cartao cartao-acido"><h3>\(\ce{H3O+}\) explicita a água</h3><p>Uma molécula de água que recebe um próton forma o íon hidrônio.</p></article>
-        </div>
-        <div class="formula">\[\ce{H2O + H+ -> H3O+}\]</div>
-      </div>
-    </section>
-
-    <section class="slide" aria-label="Exemplo guiado de ionização do HCl">
-      <div class="slide-inner">
-        <p class="contexto">Exemplo guiado · Ionização</p>
-        <h2>O que se forma quando HCl entra em água?</h2>
-        <p>Comece pelos reagentes. O cloreto de hidrogênio é molecular e reage com a água.</p>
-        <div class="formula equacao-em-partes frag">
-          <span>\(\ce{HCl(g) + H2O(l)}\)</span>
-          <span>\(\longrightarrow \ce{H3O+(aq) + Cl-(aq)}\)</span>
-        </div>
-        <p class="frag">O HCl transfere um próton à água. Formam-se o <strong>hidrônio</strong> e o <strong>cloreto</strong>.</p>
-        <p class="nota-curta frag">Confira. Há 3 H, 1 O e 1 Cl de cada lado. A carga total continua zero.</p>
-      </div>
-    </section>
-
-    <section class="slide" aria-label="Exemplo guiado de dissociação do NaOH">
-      <div class="slide-inner">
-        <p class="contexto">Exemplo guiado · Dissociação</p>
-        <h2>O que se separa quando NaOH se dissolve?</h2>
-        <p>No sólido iônico já existem íons sódio e hidróxido, organizados em um cristal.</p>
-        <div class="formula frag">\[\ce{NaOH(s) -> Na+(aq) + OH-(aq)}\]</div>
-        <p class="frag">A água separa e envolve esses íons. O <strong>hidróxido</strong> caracteriza o meio básico.</p>
-        <p class="nota-curta frag">A água é o solvente. Por isso, ela pode ser indicada sobre a seta em vez de aparecer como reagente consumido.</p>
-      </div>
-    </section>
-
-    <section class="slide" aria-label="Coeficientes e cargas em hidróxidos">
-      <div class="slide-inner">
-        <h2>Por que aparecem dois íons OH<sup>−</sup>?</h2>
-        <p>Veja a representação da porção de hidróxido de cálcio que se dissolve.</p>
-        <div class="formula">\[\ce{Ca(OH)2(s) -> Ca^2+(aq) + 2 OH-(aq)}\]</div>
-        <div class="comparacao">
-          <article class="cartao"><h3>Índice</h3><p>O 2 fora dos parênteses conta dois grupos OH na fórmula.</p></article>
-          <article class="cartao"><h3>Coeficiente</h3><p>O 2 antes de \(\ce{OH-}\) conta dois íons separados. As cargas \(+2-1-1\) somam zero.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="slide" aria-label="Comparação entre ionização e dissociação">
-      <div class="slide-inner">
-        <h2>Formar íons ou separar íons?</h2>
-        <div class="comparacao">
-          <article class="cartao cartao-acido"><h3>HCl · Ionização</h3><p>Uma molécula de HCl reage com a água e dá origem a \(\ce{H3O+}\) e \(\ce{Cl-}\).</p></article>
-          <article class="cartao cartao-base"><h3>NaOH · Dissociação</h3><p>Os íons \(\ce{Na+}\) e \(\ce{OH-}\), presentes no cristal, se separam na água.</p></article>
-        </div>
-        <p class="pista">Para distinguir os processos, pergunte de onde vieram os íons que aparecem nos produtos.</p>
-      </div>
-    </section>
-
-    <section class="slide s-investigacao" aria-label="Pergunta com devolutiva sobre dissociação">
-      <div class="slide-inner">
-        <p class="contexto">Verificação rápida</p>
-        <h2 id="questao-1">Que processo ocorre com KOH ao se dissolver?</h2>
-        <div class="formula">\[\ce{KOH(s) -> K+(aq) + OH-(aq)}\]</div>
-        <div class="quiz">
-          <div class="opcoes" role="group" aria-labelledby="questao-1">
-            <button class="opt" type="button" aria-pressed="false">Ionização</button>
-            <button class="opt" type="button" aria-pressed="false" data-correct>Dissociação</button>
-            <button class="opt" type="button" aria-pressed="false">Formação de hidrônio</button>
+          <div class="comparacao">
+            <article class="cartao cartao-acido ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Gota de suco de limão</title><use href="#fig-gota"></use></svg><div><h3>Suco de limão</h3><p>A parte líquida tem caráter ácido.</p></div></article>
+            <article class="cartao cartao-base ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Frasco de leite de magnésia</title><use href="#fig-antiacido"></use></svg><div><h3>Leite de magnésia</h3><p>Uma suspensão com um componente básico.</p></div></article>
           </div>
-          <button class="reveal" type="button" aria-controls="resposta-1" aria-expanded="false">Revelar resposta</button>
-          <div class="resposta" aria-live="polite"><p class="answer" id="resposta-1" hidden><strong>Dissociação.</strong> Os íons potássio e hidróxido que aparecem na água já faziam parte do sólido.</p></div>
-        </div>
+          <p class="pista">Imagine que você tem apenas as fórmulas e um indicador. Que pistas usaria para reconhecer o caráter de cada amostra?</p>
       </div>
     </section>
 
-    <section class="slide s-investigacao" aria-label="Encerramento do primeiro período">
+    <section class="slide" aria-label="Objetivos da aula">
       <div class="slide-inner">
-        <p class="contexto">Fim do 1º período</p>
-        <h2>Duas frases para fechar</h2>
-        <ol class="passos">
-          <li>O HCl em água produz hidrônio porque…</li>
-          <li>O NaOH em água fornece hidróxido quando…</li>
-        </ol>
-        <p class="pista">Use as expressões <strong>reage com a água</strong> e <strong>separa os íons do cristal</strong> para tornar as frases diferentes.</p>
+        <h2>O que vamos aprender?</h2>
+
+          <ol class="passos objetivos-aula">
+            <li><strong>Entender:</strong> comparar definições e propriedades de ácidos e bases em três modelos.</li>
+            <li><strong>Classificar e nomear:</strong> interpretar fórmulas, observar a presença de oxigênio e contar grupos relevantes.</li>
+            <li><strong>Relacionar:</strong> usar os modelos químicos para explicar exemplos da vida cotidiana.</li>
+          </ol>
       </div>
     </section>
 
-    <section class="slide s-cover" aria-label="Início do segundo período">
+    <section class="slide" aria-label="Panorama das funções">
       <div class="slide-inner">
-        <p class="contexto">2º período · Como sabemos?</p>
-        <h2>Das partículas às evidências</h2>
-        <p class="subtitulo">Compare o que se dissolve, o que forma íons e o que um indicador permite concluir.</p>
-        <p class="pista">Retome a hipótese das duas amostras transparentes. O teste de condutividade responde à nossa pergunta?</p>
+        <h2>Como agrupamos os compostos?</h2>
+
+          <div class="comparacao">
+            <article class="cartao "><h3>Funções orgânicas</h3><p>Agrupam compostos com estruturas carbônicas e grupos funcionais semelhantes. Predominam ligações covalentes.</p></article>
+            <article class="cartao "><h3>Funções inorgânicas</h3><p>Incluem compostos iônicos e covalentes. Algumas substâncias com carbono, como CO₂, entram nessa classificação.</p></article>
+          </div>
+          <div class="quatro-funcoes">
+            <p class="cartao cartao-acido"><strong>Ácido</strong><span>HCl(aq)</span></p>
+            <p class="cartao cartao-base"><strong>Base</strong><span>NaOH</span></p>
+            <p class="cartao"><strong>Sal</strong><span>NaCl</span></p>
+            <p class="cartao"><strong>Óxido</strong><span>CO₂</span></p>
+          </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Arrhenius">
+      <div class="slide-inner">
+        <h2>Ácidos e bases segundo Arrhenius</h2>
+
+          <div class="comparacao">
+            <article class="cartao cartao-acido"><h3>Ácido em água</h3><p>Reage com a água e aumenta a concentração de <strong>hidrônio</strong>, \(\ce{H3O+}\). Livros podem abreviar esse íon como \(\ce{H+}\).</p></article>
+            <article class="cartao cartao-base"><h3>Base em água</h3><p>Aumenta a concentração de <strong>hidróxido</strong>, \(\ce{OH-}\). Nos hidróxidos iônicos, os íons se separam quando o sólido se dissolve.</p></article>
+          </div>
+          <p class="pista">Hidrônio e hidróxido caracterizam o meio. Os dois podem coexistir em solução. O modelo de Arrhenius descreve o comportamento em água.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Equações de ionização">
+      <div class="slide-inner">
+        <h2>Como os ácidos formam hidrônio?</h2>
+
+          <div class="acompanhamento">
+            <div class="cartao cartao-acido"><h3>Cloreto de hidrogênio</h3>
+              <div class="equacao-em-partes"><span>\(\ce{HCl(g) + H2O(l)}\)</span><span>\(\longrightarrow \ce{H3O+(aq) + Cl-(aq)}\)</span></div>
+            </div>
+            <div class="cartao cartao-acido"><h3>Ácido nítrico</h3>
+              <div class="equacao-em-partes"><span>\(\ce{HNO3(aq) + H2O(l)}\)</span><span>\(\longrightarrow \ce{H3O+(aq) + NO3-(aq)}\)</span></div>
+            </div>
+          </div>
+          <p class="pista frag"><strong>Observe a água:</strong> ela recebe o próton. Os outros produtos são os ânions cloreto e nitrato.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Equações de dissociação">
+      <div class="slide-inner">
+        <h2>Como os hidróxidos liberam OH<sup>−</sup>?</h2>
+
+          <div class="acompanhamento">
+            <div class="cartao cartao-base"><h3>Hidróxido de sódio</h3><div class="equacao-em-partes"><span>\(\ce{NaOH(s)}\)</span><span>\(\longrightarrow \ce{Na+(aq) + OH-(aq)}\)</span></div></div>
+            <div class="cartao cartao-base"><h3>Hidróxido de cálcio</h3><div class="equacao-em-partes"><span>\(\ce{Ca(OH)2(s)}\)</span><span>\(\longrightarrow \ce{Ca^2+(aq) + 2 OH-(aq)}\)</span></div></div>
+          </div>
+          <p class="pista frag">Na porção que se dissolve, os íons se separam. Para cada \(\ce{Ca^2+}\), aparecem dois \(\ce{OH-}\). A carga total é zero.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Propriedades e condutividade">
+      <div class="slide-inner">
+        <h2>O que podemos observar?</h2>
+
+          <div class="comparacao">
+            <article class="cartao cartao-acido ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Gota que representa uma solução ácida</title><use href="#fig-gota"></use></svg><div><h3>Ácidos</h3><p>Alimentos ácidos podem ter sabor azedo. Nos exemplos moleculares, a água participa da ionização.</p></div></article>
+            <article class="cartao cartao-base ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Esquema de circuito que representa a condutividade</title><use href="#fig-circuito"></use></svg><div><h3>Bases</h3><p>Os hidróxidos estudados são iônicos. Em água, a porção dissolvida fornece íons móveis.</p></div></article>
+          </div>
+          <p>Ácidos, bases e sais podem conduzir corrente em solução. Um indicador fornece outra pista. <strong>Nunca prove uma amostra para classificá-la.</strong></p>
       </div>
     </section>
 
@@ -214,66 +170,325 @@
       </div>
     </section>
 
-    <section class="slide" aria-label="Dissolução e condutividade">
+    <section class="slide" aria-label="Número de hidrogênios ionizáveis">
       <div class="slide-inner">
-        <h2>Toda substância dissolvida forma íons?</h2>
-        <div class="comparacao">
-          <article class="cartao"><h3>Cloreto de sódio</h3><p>Em água, separa-se em \(\ce{Na+}\) e \(\ce{Cl-}\). Os íons móveis permitem a condução de corrente.</p></article>
-          <article class="cartao"><h3>Sacarose</h3><p>Dissolve-se como moléculas neutras. Sua dissolução não fornece íons ao meio.</p></article>
-        </div>
-        <p>Ácidos, bases e sais podem produzir soluções condutoras. Um teste de corrente, sozinho, indica a presença de portadores de carga.</p>
-      </div>
-    </section>
+        <h2>Quantos prótons o ácido pode transferir?</h2>
 
-    <section class="slide s-investigacao" aria-label="Pergunta sobre condutividade">
-      <div class="slide-inner">
-        <p class="contexto">Volta à pergunta de abertura</p>
-        <h2 id="questao-2">Uma solução conduz corrente. O que podemos concluir?</h2>
-        <div class="quiz">
-          <div class="opcoes" role="group" aria-labelledby="questao-2">
-            <button class="opt" type="button" aria-pressed="false">A solução é ácida</button>
-            <button class="opt" type="button" aria-pressed="false">A solução é básica</button>
-            <button class="opt" type="button" aria-pressed="false" data-correct>Há íons móveis na solução</button>
+          <div class="quadros-funcoes">
+            <article class="cartao cartao-acido"><h3>Monoácido · 1</h3><p>\(\ce{HCl}\), \(\ce{HNO3}\), \(\ce{HBr}\)</p></article>
+            <article class="cartao cartao-acido"><h3>Diácido · 2</h3><p>\(\ce{H2SO4}\), \(\ce{H2CO3}\), \(\ce{H2S}\)</p></article>
+            <article class="cartao cartao-acido"><h3>Triácido · 3</h3><p>\(\ce{H3PO4}\)</p></article>
+            <article class="cartao cartao-acido"><h3>Tetrácido · 4</h3><p>\(\ce{H4P2O7}\)</p></article>
           </div>
-          <button class="reveal" type="button" aria-controls="resposta-2" aria-expanded="false">Revelar resposta</button>
-          <div class="resposta" aria-live="polite"><p class="answer" id="resposta-2" hidden><strong>Há íons móveis.</strong> Ácidos, bases e sais podem conduzir em solução. Precisamos de outro dado para distinguir a acidez da basicidade.</p></div>
-        </div>
+          <p class="pista">A classificação conta <strong>hidrogênios ionizáveis</strong>. A fórmula molecular sozinha pode esconder como eles estão ligados.</p>
       </div>
     </section>
 
-    <section class="slide" aria-label="Indicadores ácido-base">
+    <section class="slide" aria-label="Estrutura do ácido fosforoso">
       <div class="slide-inner">
-        <h2>Que evidência ajuda a distinguir as amostras?</h2>
-        <p>Um <strong>indicador ácido-base</strong> muda de cor conforme a faixa de acidez do meio. No papel de tornassol, o padrão de mudança ajuda na classificação.</p>
-        <div class="comparacao">
-          <article class="cartao cartao-acido"><h3>Meio ácido</h3><p>O tornassol azul fica vermelho.</p></article>
-          <article class="cartao cartao-base"><h3>Meio básico</h3><p>O tornassol vermelho fica azul.</p></article>
-        </div>
-        <p class="nota-curta">O indicador dá uma faixa aproximada. Nesta aula, as observações são fornecidas na atividade.</p>
+        <h2>H<sub>3</sub>PO<sub>3</sub> tem três hidrogênios ionizáveis?</h2>
+
+          <div class="figura-estrutura cartao">
+            <svg viewBox="0 0 450 180" role="img" class="diagrama-estrutura">
+              <title>Estrutura simplificada do ácido fosforoso com dois grupos OH e um hidrogênio ligado diretamente ao fósforo</title>
+              <g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M216 72V44m12 28V44m-35 46h-42m104 0h42m-75 20v27"/></g>
+              <g text-anchor="middle" font-family="system-ui" font-weight="700" font-size="24"><text x="222" y="98" fill="currentColor">P</text><text x="222" y="32" fill="currentColor">O</text><text x="120" y="98" fill="var(--acido)">HO</text><text x="326" y="98" fill="var(--acido)">OH</text><text x="222" y="160" fill="var(--base)">H</text></g>
+            </svg>
+            <div><h3>Ácido fosforoso</h3><p>Os dois hidrogênios dos grupos O–H são ionizáveis. O hidrogênio ligado diretamente ao fósforo (P–H) fica na estrutura nessa ionização.</p></div>
+          </div>
+          <p class="pista">Por isso, o ácido fosforoso é um <strong>diácido</strong>.</p>
       </div>
     </section>
 
-    <section class="slide" aria-label="Força e concentração">
+    <section class="slide" aria-label="Ionização em etapas">
       <div class="slide-inner">
-        <h2>Ácido forte é o mesmo que ácido concentrado?</h2>
-        <div class="comparacao">
-          <article class="cartao cartao-acido"><h3>Força</h3><p>Refere-se à tendência de ionizar em água. O HCl ioniza quase totalmente. O ácido acético do vinagre ioniza parcialmente.</p></article>
-          <article class="cartao"><h3>Concentração</h3><p>Refere-se à quantidade de soluto em certo volume de solução. É possível preparar uma solução diluída de um ácido forte.</p></article>
-        </div>
-        <p class="nota-curta">No ácido fraco, coexistem moléculas do ácido e íons. A condução, sozinha, não mede a força.</p>
+        <h2>Ácido sulfúrico: duas etapas</h2>
+
+          <div class="acompanhamento">
+            <div class="cartao"><h3>1ª etapa · produção de hidrogenossulfato</h3><div class="equacao-em-partes"><span>\(\ce{H2SO4 + H2O}\)</span><span>\(\longrightarrow \ce{H3O+ + HSO4-}\)</span></div></div>
+            <div class="cartao"><h3>2ª etapa · equilíbrio com sulfato</h3><div class="equacao-em-partes"><span>\(\ce{HSO4- + H2O}\)</span><span>\(\rightleftharpoons \ce{H3O+ + SO4^2-}\)</span></div></div>
+          </div>
+          <div class="formula equacao-em-partes"><strong>Soma formal</strong><span>\(\ce{H2SO4 + 2 H2O}\)</span><span>\(\longrightarrow \ce{2 H3O+ + SO4^2-}\)</span></div>
+          <p class="nota-curta">A primeira etapa é mais favorecida. A soma descreve a estequiometria global; a segunda etapa continua em equilíbrio em solução.</p>
       </div>
     </section>
 
-    <section class="slide" aria-label="Acidez, basicidade e pH">
+    <section class="slide" aria-label="Hidrácidos e oxiácidos">
       <div class="slide-inner">
-        <p class="contexto">Ponte para a aula de pH</p>
-        <h2>Compare as concentrações dos dois íons</h2>
-        <div class="tres-cartoes">
-          <article class="cartao cartao-acido"><h3>Meio ácido</h3><p>\([\ce{H3O+}] > [\ce{OH-}]\)</p></article>
-          <article class="cartao"><h3>Meio neutro</h3><p>\([\ce{H3O+}] = [\ce{OH-}]\)</p></article>
-          <article class="cartao cartao-base"><h3>Meio básico</h3><p>\([\ce{H3O+}] < [\ce{OH-}]\)</p></article>
-        </div>
-        <p>Os colchetes indicam concentração. Mantidas as condições, maior concentração de hidrônio corresponde a menor pH.</p>
+        <h2>O oxigênio aparece na fórmula?</h2>
+
+          <div class="comparacao">
+            <article class="cartao"><div class="formula-destaque">\(\ce{HCl}\)</div><h3>Hidrácidos</h3><p>Sem oxigênio. Outros exemplos: \(\ce{HF}\), \(\ce{HBr}\), \(\ce{HI}\) e \(\ce{H2S}\).</p></article>
+            <article class="cartao cartao-acido"><div class="formula-destaque">\(\ce{HNO3}\)</div><h3>Oxiácidos</h3><p>Com oxigênio. Outros exemplos: \(\ce{H2SO4}\) e \(\ce{H3PO4}\).</p></article>
+          </div>
+          <p>Essa classificação descreve a composição. A força do ácido depende do comportamento em água.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Força dos ácidos">
+      <div class="slide-inner">
+        <h2>Quanto do ácido se ioniza em água?</h2>
+
+          <div class="comparacao">
+            <article class="cartao cartao-acido"><h3>Quase totalmente</h3><p>HCl é um ácido forte. Em água, a ionização é praticamente completa nas condições usuais.</p></article>
+            <article class="cartao "><h3>Parcialmente</h3><p>Em ácidos fracos, como o ácido acético, coexistem moléculas do ácido e íons.</p></article>
+          </div>
+          <div class="formula">\[\alpha=\frac{\text{moléculas ionizadas}}{\text{moléculas inicialmente dissolvidas}}\]</div>
+          <p class="nota-curta">Na convenção escolar da Aula 5: α abaixo de 5% indica fraco; de 5% a 50%, moderado; acima de 50%, forte. Essas faixas só fazem sentido com as condições definidas, pois α depende da concentração e da temperatura.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Exemplo de grau de ionização">
+      <div class="slide-inner">
+        <h2>Como calcular o grau de ionização?</h2>
+
+          <p>Em um desenho didático, começamos com 10 moléculas de ácido. Em equilíbrio, 3 se encontram ionizadas.</p>
+          <div class="moleculas-alpha" role="img" aria-label="Dez unidades, três ionizadas e sete moleculares"><span class="ionizada">I</span><span class="ionizada">I</span><span class="ionizada">I</span><span class="">M</span><span class="">M</span><span class="">M</span><span class="">M</span><span class="">M</span><span class="">M</span><span class="">M</span></div>
+          <p class="nota-curta">I · unidade ionizada &nbsp; M · unidade que permaneceu molecular</p>
+          <div class="formula frag">\[\alpha=\frac{3}{10}=0{,}30=30\%\]</div>
+          <p class="frag">A <strong>força</strong> trata da tendência de ionizar. A <strong>concentração</strong> descreve a quantidade de soluto por volume.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Ácidos importantes no cotidiano">
+      <div class="slide-inner">
+        <h2>Quatro ácidos e suas aplicações</h2>
+
+          <div class="quadros-funcoes aplicacoes">
+            <article class="cartao cartao-acido ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Ilustração original de um estômago</title><use href="#fig-estomago"></use></svg><div><h3>Ácido clorídrico</h3><p class="exemplo-formula">HCl</p><p>É um componente do suco gástrico.</p></div></article>
+            <article class="cartao cartao-acido ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Ilustração de um saco de fertilizante</title><use href="#fig-fertilizante"></use></svg><div><h3>Ácido nítrico</h3><p class="exemplo-formula">HNO<sub>3</sub></p><p>É empregado na produção de fertilizantes nitrogenados.</p></div></article>
+            <article class="cartao cartao-acido ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Ilustração de bateria de chumbo-ácido</title><use href="#fig-bateria"></use></svg><div><h3>Ácido sulfúrico</h3><p class="exemplo-formula">H<sub>2</sub>SO<sub>4</sub></p><p>Está presente nas baterias de chumbo-ácido e tem usos industriais.</p></div></article>
+            <article class="cartao cartao-acido ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Ilustração de uma lata de refrigerante</title><use href="#fig-cola"></use></svg><div><h3>Ácido fosfórico</h3><p class="exemplo-formula">H<sub>3</sub>PO<sub>4</sub></p><p>É usado como acidulante em alguns refrigerantes de cola.</p></div></article>
+          </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Construção de fórmulas">
+      <div class="slide-inner">
+        <h2>Como as fórmulas ficam eletricamente neutras?</h2>
+
+          <div class="comparacao">
+            <article class="cartao cartao-acido"><h3>Ácidos · leitura formal</h3>
+              <ul><li>\(\ce{Cl-}\) corresponde a um H na fórmula \(\ce{HCl}\).</li><li>\(\ce{S^2-}\) corresponde a dois H em \(\ce{H2S}\).</li></ul>
+            </article>
+            <article class="cartao cartao-base"><h3>Bases · carga dos íons</h3>
+              <ul><li>\(\ce{Na+}\) combina com um \(\ce{OH-}\): \(\ce{NaOH}\).</li><li>\(\ce{Ca^2+}\) combina com dois \(\ce{OH-}\): \(\ce{Ca(OH)2}\).</li></ul>
+            </article>
+          </div>
+          <p class="nota-curta">Nos ácidos destes exemplos, o H tem NOX +1. Para a base, use a <strong>carga do grupo hidróxido</strong> (−1). A associação formal ajuda a escrever a fórmula.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Nomenclatura dos hidrácidos">
+      <div class="slide-inner">
+        <h2>Ácidos sem oxigênio: terminação -ídrico</h2>
+
+          <div class="tabela-rolagem" tabindex="0" aria-label="Exemplos de hidrácidos em solução aquosa"><table class="tabela-aula"><caption>Exemplos de hidrácidos em solução aquosa</caption><thead><tr><th scope="col">Fórmula</th><th scope="col">Nome</th></tr></thead><tbody><tr><th scope="row">HCl</th><td>Ácido clorídrico</td></tr><tr><th scope="row">HBr</th><td>Ácido bromídrico</td></tr><tr><th scope="row">H<sub>2</sub>S</th><td>Ácido sulfídrico</td></tr><tr><th scope="row">HI</th><td>Ácido iodídrico</td></tr></tbody></table></div>
+          <p>Combine a palavra <strong>ácido</strong> com a raiz do nome do elemento e a terminação <strong>-ídrico</strong>. Observe as raízes em clorídrico e sulfídrico.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Nomes de oxiácidos">
+      <div class="slide-inner">
+        <h2>Oxiácidos com nomes tradicionais</h2>
+
+          <div class="comparacao">
+            <article class="cartao cartao-acido"><h3>H<sub>2</sub>CO<sub>3</sub></h3><p>Ácido carbônico.</p></article>
+            <article class="cartao cartao-acido"><h3>H<sub>3</sub>BO<sub>3</sub></h3><p>Ácido bórico.</p></article>
+          </div>
+          <p>Esses nomes comuns terminam em <strong>-ico</strong>. Em uma série de oxiácidos do mesmo elemento central, o nome também pode indicar a variação de NOX.</p>
+          <p class="nota-curta">O ácido bórico aparece aqui para estudar o nome. Sua fórmula não o torna um triácido em água.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Sufixos dos oxiácidos">
+      <div class="slide-inner">
+        <h2>Quando usar -oso e -ico?</h2>
+
+          <div class="comparacao">
+            <article class="cartao cartao-acido"><h3>NOX menor · -oso</h3><p>HNO<sub>2</sub> · ácido nitroso. NOX do N: +3.</p></article>
+            <article class="cartao cartao-acido"><h3>NOX maior · -ico</h3><p>HNO<sub>3</sub> · ácido nítrico. NOX do N: +5.</p></article>
+          </div>
+          <p class="pista">Compare formas do <strong>mesmo elemento central</strong>. Em HNO<sub>2</sub>: +1 + x + 2(−2) = 0. Logo, x = +3.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Série dos oxiácidos do cloro">
+      <div class="slide-inner">
+        <h2>Como nomear quatro oxiácidos do cloro?</h2>
+
+          <div class="tabela-rolagem" tabindex="0" aria-label="Do menor para o maior NOX do cloro"><table class="tabela-aula"><caption>Do menor para o maior NOX do cloro</caption><thead><tr><th scope="col">Fórmula</th><th scope="col">NOX do Cl</th><th scope="col">Nome</th></tr></thead><tbody><tr><th scope="row">HClO</th><td>+1</td><td>Ácido <strong>hipo</strong>clor<strong>oso</strong></td></tr><tr><th scope="row">HClO<sub>2</sub></th><td>+3</td><td>Ácido clor<strong>oso</strong></td></tr><tr><th scope="row">HClO<sub>3</sub></th><td>+5</td><td>Ácido clór<strong>ico</strong></td></tr><tr><th scope="row">HClO<sub>4</sub></th><td>+7</td><td>Ácido <strong>per</strong>clór<strong>ico</strong></td></tr></tbody></table></div>
+          <p>Acompanhe como mudam prefixos e terminações à medida que aumenta o NOX do cloro.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Classificação das bases">
+      <div class="slide-inner">
+        <h2>Quantos grupos OH aparecem na fórmula?</h2>
+
+          <div class="quadros-funcoes">
+            <article class="cartao cartao-base"><h3>Monobase · 1</h3><p>NaOH, LiOH, KOH.</p></article>
+            <article class="cartao cartao-base"><h3>Dibase · 2</h3><p>Ca(OH)<sub>2</sub>, Mg(OH)<sub>2</sub>, Fe(OH)<sub>2</sub>.</p></article>
+            <article class="cartao cartao-base"><h3>Tribase · 3</h3><p>Al(OH)<sub>3</sub>, Fe(OH)<sub>3</sub>.</p></article>
+            <article class="cartao cartao-base"><h3>Tetrabase · 4</h3><p>Sn(OH)<sub>4</sub>, Pb(OH)<sub>4</sub>, na classificação formal.</p></article>
+          </div>
+          <p class="nota-curta">A tabela classifica as fórmulas dos hidróxidos. Ela não indica quanto de cada sólido se dissolve. Alguns desses hidróxidos são anfóteros.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Força e solubilidade das bases">
+      <div class="slide-inner">
+        <h2>Base forte e base solúvel são a mesma coisa?</h2>
+
+          <div class="comparacao">
+            <article class="cartao cartao-base"><h3>Bases fortes</h3><p>Hidróxidos de metais alcalinos, como \(\ce{NaOH}\) e \(\ce{KOH}\). Também \(\ce{Ca(OH)2}\), \(\ce{Sr(OH)2}\) e \(\ce{Ba(OH)2}\) quanto à porção dissolvida.</p></article>
+            <article class="cartao "><h3>Base fraca em água</h3><p>A amônia, \(\ce{NH3}\), reage parcialmente com a água e estabelece equilíbrio com \(\ce{NH4+}\) e \(\ce{OH-}\).</p></article>
+          </div>
+          <p class="pista"><strong>Solubilidade</strong> indica quanto pode se dissolver. A porção de Ca(OH)<sub>2</sub> dissolvida pode estar praticamente dissociada mesmo com sólido restante.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Bases importantes no cotidiano">
+      <div class="slide-inner">
+        <h2>Quatro bases e suas aplicações</h2>
+
+          <div class="quadros-funcoes aplicacoes">
+            <article class="cartao cartao-base ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Ilustração de barra de sabão e bolhas</title><use href="#fig-sabao"></use></svg><div><h3>Hidróxido de sódio</h3><p class="exemplo-formula">NaOH</p><p>Usado na fabricação de sabões e no processamento de papel.</p></div></article>
+            <article class="cartao cartao-base ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Ilustração de tanque de tratamento de água</title><use href="#fig-tratamento"></use></svg><div><h3>Hidróxido de cálcio</h3><p class="exemplo-formula">Ca(OH)<sub>2</sub></p><p>Usado em argamassas e no ajuste de pH no tratamento de água.</p></div></article>
+            <article class="cartao cartao-base ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Ilustração de frasco de antiácido</title><use href="#fig-antiacido"></use></svg><div><h3>Hidróxido de magnésio</h3><p class="exemplo-formula">Mg(OH)<sub>2</sub></p><p>Compõe o leite de magnésia, usado em formulações antiácidas e laxantes.</p></div></article>
+            <article class="cartao cartao-base ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Ilustração de um frasco de limpeza</title><use href="#fig-limpeza"></use></svg><div><h3>Solução de amônia</h3><p class="exemplo-formula">NH<sub>3</sub>(aq)</p><p>Usada em produtos de limpeza. Em rótulos e textos, pode aparecer como “hidróxido de amônio”.</p></div></article>
+          </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Nomenclatura das bases de carga fixa">
+      <div class="slide-inner">
+        <h2>Como nomear hidróxidos de carga fixa?</h2>
+
+          <p class="pista"><strong>Hidróxido de</strong> + nome do cátion.</p>
+          <div class="tabela-rolagem" tabindex="0" aria-label="Exemplos com cargas usuais"><table class="tabela-aula"><caption>Exemplos com cargas usuais</caption><thead><tr><th scope="col">Fórmula</th><th scope="col">Cátion</th><th scope="col">Nome</th></tr></thead><tbody><tr><th scope="row">NaOH</th><td>Na<sup>+</sup></td><td>Hidróxido de sódio</td></tr><tr><th scope="row">KOH</th><td>K<sup>+</sup></td><td>Hidróxido de potássio</td></tr><tr><th scope="row">Ca(OH)<sub>2</sub></th><td>Ca<sup>2+</sup></td><td>Hidróxido de cálcio</td></tr><tr><th scope="row">Mg(OH)<sub>2</sub></th><td>Mg<sup>2+</sup></td><td>Hidróxido de magnésio</td></tr></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Nomenclatura das bases de carga variável">
+      <div class="slide-inner">
+        <h2>O que o algarismo romano indica?</h2>
+
+          <div class="tabela-rolagem" tabindex="0" aria-label="Nomes de Stock e nomes tradicionais"><table class="tabela-aula"><caption>Nomes de Stock e nomes tradicionais</caption><thead><tr><th scope="col">Fórmula</th><th scope="col">Nome de Stock</th><th scope="col">Nome tradicional</th></tr></thead><tbody><tr><th scope="row">Fe(OH)<sub>2</sub></th><td>Hidróxido de ferro(II)</td><td>Hidróxido ferroso</td></tr><tr><th scope="row">Fe(OH)<sub>3</sub></th><td>Hidróxido de ferro(III)</td><td>Hidróxido férrico</td></tr><tr><th scope="row">CuOH</th><td>Hidróxido de cobre(I)</td><td>Hidróxido cuproso</td></tr><tr><th scope="row">Cu(OH)<sub>2</sub></th><td>Hidróxido de cobre(II)</td><td>Hidróxido cúprico</td></tr></tbody></table></div>
+          <p>O numeral mostra o NOX do metal. No nome tradicional, <strong>-oso</strong> indica o menor NOX e <strong>-ico</strong>, o maior, nos pares acima.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Teoria de Brønsted–Lowry">
+      <div class="slide-inner">
+        <h2>Quem doa o próton e quem recebe?</h2>
+
+          <div class="comparacao">
+            <article class="cartao cartao-acido"><h3>Ácido de Brønsted–Lowry</h3><p>Doa um próton, \(\ce{H+}\). No exemplo, o doador é o \(\ce{HCl}\).</p></article>
+            <article class="cartao cartao-base"><h3>Base de Brønsted–Lowry</h3><p>Aceita um próton. No exemplo, o receptor é a amônia, \(\ce{NH3}\).</p></article>
+          </div>
+          <div class="formula">\[\ce{HCl(g) + NH3(g) -> NH4Cl(s)}\]</div>
+          <p class="nota-curta">O produto é cloreto de amônio sólido. O modelo explica transferências de próton mesmo sem água.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="A água como ácido ou base">
+      <div class="slide-inner">
+        <h2>A água tem o mesmo papel em toda reação?</h2>
+
+          <div class="acompanhamento">
+            <div class="cartao cartao-base"><h3>Recebe próton · água como base</h3><div class="equacao-em-partes"><span>\(\ce{HCl + H2O}\)</span><span>\(\longrightarrow \ce{H3O+ + Cl-}\)</span></div></div>
+            <div class="cartao cartao-acido"><h3>Doa próton · água como ácido</h3><div class="equacao-em-partes"><span>\(\ce{NH3 + H2O}\)</span><span>\(\rightleftharpoons \ce{NH4+ + OH-}\)</span></div></div>
+          </div>
+          <p class="pista">Acompanhe o próton: na primeira equação ele vai <strong>para</strong> a água; na segunda ele sai <strong>da</strong> água.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Teoria de Lewis">
+      <div class="slide-inner">
+        <h2>Quem doa o par de elétrons?</h2>
+
+          <div class="comparacao">
+            <article class="cartao cartao-base"><h3>Base de Lewis</h3><p>Fornece o par que participa da ligação. No exemplo, o nitrogênio da amônia tem um par disponível.</p></article>
+            <article class="cartao cartao-acido"><h3>Ácido de Lewis</h3><p>Aceita esse par. No exemplo, o boro do BF<sub>3</sub> pode formar a ligação com o nitrogênio.</p></article>
+          </div>
+          <div class="diagrama-transferencia cartao" role="img" aria-label="O par livre no nitrogênio da amônia é compartilhado com o boro do trifluoreto de boro, formando a ligação coordenada">
+            <div><strong>H<sub>3</sub>N:</strong><small>Par livre no N</small></div>
+            <span class="seta-figura" aria-hidden="true">→</span>
+            <div><strong>BF<sub>3</sub></strong><small>O B aceita o par</small></div>
+            <span class="seta-figura" aria-hidden="true">→</span>
+            <div><strong>H<sub>3</sub>N→BF<sub>3</sub></strong><small>Ligação N–B</small></div>
+          </div>
+          <p class="nota-curta">Lewis explica reações mesmo sem transferência de próton.</p>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" aria-label="Exercício de nomenclatura de ácidos">
+      <div class="slide-inner">
+        <h2>Nomeie os quatro oxiácidos</h2>
+
+          <p class="pista">\(\ce{HNO3}\) · \(\ce{HClO2}\) · \(\ce{H2SO4}\) · \(\ce{H3PO4}\)</p>
+          <div class="quiz">
+            <div class="opcoes" role="group" aria-label="Alternativas do exercício 1">
+              <button class="opt" type="button" aria-pressed="false" data-correct>Nítrico, cloroso, sulfúrico e fosfórico</button>
+              <button class="opt" type="button" aria-pressed="false">Nitroso, clórico, sulfuroso e fosfórico</button>
+              <button class="opt" type="button" aria-pressed="false">Nítrico, hipocloroso, sulfúrico e fosforoso</button>
+            </div>
+            <button class="reveal" type="button" aria-controls="resposta-1" aria-expanded="false">Revelar resposta</button>
+            <div class="resposta" aria-live="polite"><p class="answer" id="resposta-1" hidden><strong>Nítrico, cloroso, sulfúrico e fosfórico.</strong> Justifique o nome do HClO<sub>2</sub> comparando-o com os demais oxiácidos do cloro.</p></div>
+          </div>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" aria-label="Exercício de nomenclatura de bases">
+      <div class="slide-inner">
+        <h2>Qual hidróxido contém ferro(III)?</h2>
+
+          <p>Antes de votar, escreva o nome dos quatro hidróxidos no caderno ou na ficha.</p>
+          <div class="quiz">
+            <div class="opcoes" role="group" aria-label="Alternativas do exercício 2">
+              <button class="opt" type="button" aria-pressed="false">\(\ce{KOH}\)</button>
+              <button class="opt" type="button" aria-pressed="false">\(\ce{Ba(OH)2}\)</button>
+              <button class="opt" type="button" aria-pressed="false">\(\ce{Fe(OH)2}\)</button>
+              <button class="opt" type="button" aria-pressed="false" data-correct>\(\ce{Fe(OH)3}\)</button>
+            </div>
+            <button class="reveal" type="button" aria-controls="resposta-2" aria-expanded="false">Revelar resposta</button>
+            <div class="resposta" aria-live="polite"><p class="answer" id="resposta-2" hidden><strong>Fe(OH)<sub>3</sub>, hidróxido de ferro(III) ou férrico.</strong> Os outros são hidróxido de potássio, de bário e de ferro(II), respectivamente.</p></div>
+          </div>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" aria-label="Exercício de classificação">
+      <div class="slide-inner">
+        <h2>Classifique pelo número de H ou OH</h2>
+
+          <p class="pista">\(\ce{H3PO4}\) · \(\ce{Fe(OH)2}\) · \(\ce{HNO3}\) · \(\ce{H2S}\) · \(\ce{CuOH}\)</p>
+          <div class="quiz">
+            <div class="opcoes" role="group" aria-label="Alternativas do exercício 3">
+              <button class="opt" type="button" aria-pressed="false" data-correct>Triácido, dibase, monoácido, diácido, monobase</button>
+              <button class="opt" type="button" aria-pressed="false">Triácido, monobase, diácido, monoácido, dibase</button>
+              <button class="opt" type="button" aria-pressed="false">Diácido, dibase, monoácido, triácido, monobase</button>
+            </div>
+            <button class="reveal" type="button" aria-controls="resposta-3" aria-expanded="false">Revelar resposta</button>
+            <div class="resposta" aria-live="polite"><p class="answer" id="resposta-3" hidden><strong>Triácido, dibase, monoácido, diácido, monobase.</strong> Para os ácidos, conte os hidrogênios ionizáveis. Nos hidróxidos, conte os grupos OH.</p></div>
+          </div>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" aria-label="Exercício de interpretação dos modelos">
+      <div class="slide-inner">
+        <h2>Qual modelo explica NH<sub>3</sub> + BF<sub>3</sub>?</h2>
+
+          <p>Na ligação N–B, o nitrogênio fornece um par de elétrons que o boro aceita.</p>
+          <div class="quiz">
+            <div class="opcoes" role="group" aria-label="Alternativas do exercício 4">
+              <button class="opt" type="button" aria-pressed="false">Arrhenius, pela liberação de OH⁻</button>
+              <button class="opt" type="button" aria-pressed="false">Brønsted–Lowry, pela transferência de H⁺</button>
+              <button class="opt" type="button" aria-pressed="false" data-correct>Lewis, pelo compartilhamento do par doado</button>
+            </div>
+            <button class="reveal" type="button" aria-controls="resposta-4" aria-expanded="false">Revelar resposta</button>
+            <div class="resposta" aria-live="polite"><p class="answer" id="resposta-4" hidden><strong>Lewis.</strong> A amônia doa o par e o BF<sub>3</sub> o aceita. Não há próton sendo transferido nessa reação.</p></div>
+          </div>
       </div>
     </section>
 
@@ -308,45 +523,21 @@
       </div>
     </section>
 
-    <section class="slide s-investigacao" aria-label="Pergunta sobre a carga do íon hidróxido">
-      <div class="slide-inner">
-        <p class="contexto">Verificação rápida</p>
-        <h2 id="questao-3">Qual registro representa a porção dissolvida de Ca(OH)<sub>2</sub>?</h2>
-        <div class="quiz">
-          <div class="opcoes" role="group" aria-labelledby="questao-3">
-            <button class="opt" type="button" aria-pressed="false">\(\ce{Ca^2+ + OH-}\)</button>
-            <button class="opt" type="button" aria-pressed="false" data-correct>\(\ce{Ca^2+ + 2 OH-}\)</button>
-            <button class="opt" type="button" aria-pressed="false">\(\ce{Ca+ + 2 OH-}\)</button>
-          </div>
-          <button class="reveal" type="button" aria-controls="resposta-3" aria-expanded="false">Revelar resposta</button>
-          <div class="resposta" aria-live="polite"><p class="answer" id="resposta-3" hidden><strong>Um íon cálcio e dois íons hidróxido.</strong> Assim são conservados os átomos e a carga total é zero.</p></div>
-        </div>
-      </div>
-    </section>
-
     <section class="slide" aria-label="Síntese da aula">
       <div class="slide-inner">
-        <h2>Como classificar uma solução?</h2>
-        <div class="tres-cartoes">
-          <article class="cartao cartao-acido"><h3>Identifique o íon</h3><p>Hidrônio indica acidez quando sua concentração supera a de hidróxido. O inverso indica basicidade.</p></article>
-          <article class="cartao"><h3>Explique a origem</h3><p>A ionização forma íons. A dissociação separa íons que já existiam no sólido iônico.</p></article>
-          <article class="cartao cartao-base"><h3>Use a evidência adequada</h3><p>Corrente indica íons móveis. Indicador ou medida de pH ajuda a classificar o meio.</p></article>
-        </div>
-      </div>
-    </section>
+        <h2>O que fica desta aula?</h2>
 
-    <section class="slide s-investigacao" aria-label="Bilhete de saída">
-      <div class="slide-inner">
-        <p class="contexto">Bilhete de saída · Individual</p>
-        <h2>Mostre o que consegue explicar</h2>
-        <ol class="passos">
-          <li>Escreva a equação de HCl com água e circule o íon que caracteriza o meio ácido.</li>
-          <li>Explique, em uma frase, por que o NaCl em água pode conduzir corrente sem se comportar como o NaOH.</li>
-        </ol>
-        <div class="acoes-aula">
-          <a href="../../atividades/1-serie/acidos-e-bases-em-agua-ficha.pdf">Ficha do estudante (PDF)</a>
-          <a href="../../planejamento.html">Voltar ao planejamento</a>
-        </div>
+          <div class="quadros-funcoes sintese-aula">
+            <article class="cartao cartao-acido"><h3>Em água</h3><p>Hidrônio caracteriza acidez; hidróxido, basicidade. Na ionização formam-se íons; na dissociação, íons existentes se separam.</p></article>
+            <article class="cartao cartao-base"><h3>Pela fórmula</h3><p>Conte H ionizáveis ou grupos OH. Compare a presença de O, as terminações e, quando necessário, o NOX.</p></article>
+            <article class="cartao "><h3>Força e aplicações</h3><p>Separe a tendência a ionizar ou a dissociar da concentração e da solubilidade. Use exemplos do cotidiano para justificar suas respostas.</p></article>
+            <article class="cartao "><h3>Qual modelo usar?</h3><p>Arrhenius (íons em água), Brønsted–Lowry (prótons) e Lewis (pares de elétrons).</p></article>
+          </div>
+          <p class="nota-curta">Para fechar: escolha um exemplo da aula e explique, em uma frase, que partícula é transferida ou que íon aparece em água.</p>
+          <div class="acoes-aula">
+            <a href="../../atividades/1-serie/acidos-e-bases-em-agua-ficha.pdf">Ficha do estudante (PDF)</a>
+            <a href="../../planejamento.html">Voltar ao planejamento</a>
+          </div>
       </div>
     </section>
   </main>

@@ -11,7 +11,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 
-TITULO = "Ácidos e bases em água"
+TITULO = "Funções inorgânicas: ácidos e bases"
 SLUG = "acidos-e-bases-em-agua"
 RAIZ = Path(__file__).resolve().parents[2]
 DESTINO = RAIZ / "atividades" / "1-serie"
@@ -28,7 +28,6 @@ HIDRONIO = "H<sub>3</sub>O<super>+</super>"
 HIDROXIDO = f"OH<super>{MENOS}</super>"
 HCL = f"HCl(g) + H<sub>2</sub>O(l) {SETA} {HIDRONIO}(aq) + Cl<super>{MENOS}</super>(aq)"
 NAOH = f"NaOH(s) {SETA} Na<super>+</super>(aq) + {HIDROXIDO}(aq)"
-CALCIO = f"Ca(OH)<sub>2</sub>(s) {SETA} Ca<super>2+</super>(aq) + 2 {HIDROXIDO}(aq)"
 
 ESTILOS = {
     "etiqueta": ParagraphStyle("etiqueta", fontName="Helvetica-Bold", fontSize=9, leading=12,
@@ -92,76 +91,96 @@ def espaco_resposta(quantidade):
 
 def ficha():
     return [
-        *cabecalho("FICHA DO ESTUDANTE", "Nome _______________________________________  Turma ______  Data ___/___/___"),
-        paragrafo("1º período · O que acontece em água?", "secao"),
-        paragrafo("Duas soluções transparentes conduzem corrente. Uma é ácida e a outra é básica. Que informação você procuraria para distingui-las?", "pista"),
+        *cabecalho("FICHA DO ESTUDANTE · AULA 5", "Nome _______________________________________  Turma ______  Data ___/___/___"),
+        paragrafo("1º período · Definições e classificação dos ácidos", "secao"),
+        paragrafo("O que o suco de limão e o leite de magnésia têm em comum? Que pista permite distinguir o caráter ácido do básico?", "pista"),
         *espaco_resposta(2),
-        paragrafo("<b>1. Leia a equação do HCl.</b> " + HCL),
-        paragrafo("Sublinhe o íon que caracteriza o meio ácido. Explique de onde vieram o hidrônio e o cloreto."),
-        *espaco_resposta(3),
-        paragrafo("<b>2. Leia a equação do NaOH.</b> " + NAOH),
-        paragrafo("Identifique o íon que caracteriza o meio básico. Os íons foram formados pela reação com a água ou separados do sólido? Justifique."),
-        *espaco_resposta(3),
-        paragrafo(f"<b>3. Complete a dissociação da porção que se dissolve.</b> Ca(OH)<sub>2</sub>(s) {SETA} ________ + ________"),
-        paragrafo("Use os coeficientes adequados e confira a soma das cargas nos produtos."),
-        *espaco_resposta(2),
-        PageBreak(),
-        *cabecalho("FICHA DO ESTUDANTE"),
-        paragrafo("2º período · Das partículas às evidências", "secao"),
-        paragrafo("<b>4. Explore a simulação.</b> Compare NaCl e sacarose em água. Descreva as partículas de cada amostra e preveja qual delas deve conduzir melhor nas mesmas condições."),
-        *espaco_resposta(3),
-        paragrafo("<b>5. Atividade em grupo.</b> O quadro reúne observações de um caso didático."),
-        tabela(CASOS, [75, 133, 267]),
-        Spacer(1, 7),
-        paragrafo("Classifiquem A e B, indiquem os íons característicos e expliquem por que o dado de C é inconclusivo. Proponham uma medida adicional."),
+        paragrafo("<b>1. Compare os processos.</b> Observe as duas equações."),
+        paragrafo(HCL),
+        paragrafo(NAOH),
+        paragrafo("Indique o íon característico de cada meio. Explique em qual caso os íons se formam e em qual já existiam no sólido."),
         *espaco_resposta(4),
-        paragrafo("<b>6. Amplie a explicação.</b> É possível ter uma solução diluída de um ácido forte? Explique usando os significados de força e concentração."),
+        paragrafo("<b>2. Calcule o grau de ionização.</b> Num esquema com 20 unidades de ácido inicialmente dissolvidas, 8 se ionizam. Expresse o grau em fração e em porcentagem. Explique por que a comparação exige as mesmas condições."),
+        *espaco_resposta(4),
+        paragrafo("<b>3. Classifique.</b> Para HNO<sub>3</sub>, H<sub>2</sub>S e H<sub>3</sub>PO<sub>4</sub>, indique se são hidrácidos ou oxiácidos e conte os hidrogênios ionizáveis. Por que H<sub>3</sub>PO<sub>3</sub> tem dois, embora sua fórmula registre três hidrogênios?"),
+        *espaco_resposta(4),
+        PageBreak(),
+        *cabecalho("FICHA DO ESTUDANTE · AULA 5"),
+        paragrafo("2º período · Aplicações, fórmulas e nomenclatura", "secao"),
+        paragrafo("<b>4. Nomeie os ácidos.</b> Indique também qual fórmula é de um hidrácido."),
+        tabela([
+            ["Fórmula", "Nome"],
+            ["HBr", ""], ["HNO<sub>2</sub>", ""], ["HClO<sub>4</sub>", ""], ["H<sub>2</sub>CO<sub>3</sub>", ""],
+        ], [112, 363]),
+        Spacer(1, 8),
+        paragrafo("Explique por que o nome de HNO<sub>2</sub> termina em -oso e o de HNO<sub>3</sub> em -ico."),
         *espaco_resposta(3),
-        paragrafo("Bilhete de saída", "secao"),
-        paragrafo("Escreva a equação entre HCl e água. Em seguida, explique por que a condução da solução de NaCl não permite classificá-la como básica."),
-        *espaco_resposta(3),
+        paragrafo("<b>5. Nomeie e classifique os hidróxidos.</b> Use os numerais romanos quando a carga do cátion variar."),
+        tabela([
+            ["Fórmula", "Nome de Stock", "Mono, di ou tribase?"],
+            ["KOH", "", ""], ["Ba(OH)<sub>2</sub>", "", ""], ["Fe(OH)<sub>2</sub>", "", ""], ["Fe(OH)<sub>3</sub>", "", ""],
+        ], [112, 213, 150]),
+        Spacer(1, 8),
+        paragrafo("<b>6. Conecte à vida cotidiana.</b> Escolha um dos ácidos e uma das bases ilustrados na aula. Escreva fórmula, nome e uma aplicação para cada um."),
+        *espaco_resposta(4),
+        PageBreak(),
+        *cabecalho("FICHA DO ESTUDANTE · AULA 5"),
+        paragrafo("3º período · Teorias e interpretação de evidências", "secao"),
+        paragrafo("<b>7. Identifique os papéis.</b> Na reação entre NH<sub>3</sub> e H<sub>2</sub>O que forma amônio e hidróxido, diga quem doa e quem recebe o próton. Na reação entre NH<sub>3</sub> e BF<sub>3</sub>, diga quem fornece e quem aceita o par de elétrons."),
+        *espaco_resposta(4),
+        paragrafo("<b>8. Atividade em grupo.</b> Analise as observações de um caso didático."),
+        tabela(CASOS, [75, 133, 267]),
+        Spacer(1, 8),
+        paragrafo("Classifiquem A e B, indiquem o íon característico de cada meio e expliquem que informação adicional ajudaria a classificar C."),
+        *espaco_resposta(4),
+        paragrafo("Síntese individual", "secao"),
+        paragrafo("Escolha um exemplo da aula. Explique o que se transfere ou que íon aparece em água e identifique o modelo que sustenta sua resposta."),
+        *espaco_resposta(4),
     ]
 
 
 def roteiro():
     return [
-        *cabecalho("ROTEIRO DO PROFESSOR", "Funções inorgânicas · Aula 1 · dois períodos sugeridos de 50 minutos"),
-        paragrafo("Objetivos e pré-requisitos", "secao"),
-        paragrafo("Distinguir hidrônio e hidróxido em meio aquoso, explicar a origem dos íons e interpretar evidências. Retome cátion, ânion, fórmula iônica e conservação de átomos e cargas."),
-        paragrafo("Habilidades de referência: EM13CNT101 e EM13CNT104QUI/ES. Use o caso didático e a simulação para conduzir a aula só com o projetor, se necessário."),
-        paragrafo("1º período · O que acontece em água?", "secao"),
+        *cabecalho("ROTEIRO DO PROFESSOR · AULA 5", "Funções inorgânicas · Ácidos e bases · três períodos sugeridos de 50 minutos"),
+        paragrafo("Objetivos", "secao"),
+        paragrafo("Comparar modelos ácido-base, classificar e nomear compostos e relacionar as fórmulas a aplicações. Habilidades de referência: EM13CNT101 e EM13CNT104QUI/ES."),
+        paragrafo("1º período · Definições e ácidos", "secao"),
         tabela([
             ["Tempo", "Slides", "Condução"],
-            ["7 min", "1–3", "Apresente o problema. Peça previsões em duplas e registre duas hipóteses."],
-            ["8 min", "4–6", "Localize as quatro funções. Retome cargas e compare hidrônio e hidróxido."],
-            ["20 min", "7–10", "Acompanhe as equações em etapas. Faça a turma conferir os átomos e as cargas."],
-            ["10 min", "11–12", "Compare os processos. Peça a escolha e a justificativa antes de revelar."],
-            ["5 min", "13", "Recolha as duas frases de síntese para decidir o que retomar."],
+            ["23 min", "1–8", "Pergunta de abertura, funções, definições, equações e propriedades."],
+            ["8 min", "9", "Simulação. Compare HCl, NaOH, NaCl e sacarose antes e em água."],
+            ["19 min", "10–15", "Classifique ácidos, discuta ionização em etapas e calcule o grau de ionização."],
         ], [58, 52, 365]),
-        paragrafo("2º período · Das partículas às evidências", "secao"),
+        paragrafo("2º período · Aplicações, nomes e bases", "secao"),
         tabela([
             ["Tempo", "Slides", "Condução"],
-            ["5 min", "14", "Retome a hipótese da abertura e as duas frases do encontro anterior."],
-            ["10 min", "15–16", "Compare antes e depois em duas amostras e varie a quantidade representada."],
-            ["8 min", "17–20", "Discuta condutividade, indicador e força. Apresente pH qualitativamente."],
-            ["12 min", "21", "Distribua a ficha. Grupos registram conclusão, evidência e limite."],
-            ["10 min", "22–24", "Discuta as justificativas, faça a votação de cálcio e sintetize."],
-            ["5 min", "25", "Aplique o bilhete de saída individual."],
+            ["11 min", "16–17", "Leia as figuras de aplicações e compare as fórmulas."],
+            ["18 min", "18–21", "Nomeie hidrácidos e oxiácidos e compare NOX na série do cloro."],
+            ["11 min", "22–24", "Classifique bases e compare força, solubilidade e aplicações."],
+            ["10 min", "25–26", "Pratique nomenclatura de bases, inclusive ferro e cobre."],
+        ], [58, 52, 365]),
+        paragrafo("3º período · Teorias, exercícios e síntese", "secao"),
+        tabela([
+            ["Tempo", "Slides", "Condução"],
+            ["14 min", "27–29", "Compare o papel da água e a transferência de próton ou de par eletrônico."],
+            ["16 min", "30–33", "Vote nas respostas e peça justificativas antes de revelar."],
+            ["12 min", "34–35", "Atividade em grupo com observações de tornassol e condutividade."],
+            ["8 min", "36", "Retome a síntese e peça uma explicação individual."],
         ], [58, 52, 365]),
         PageBreak(),
-        *cabecalho("GABARITO COMENTADO"),
+        *cabecalho("GABARITO COMENTADO · AULA 5"),
         paragrafo("Respostas esperadas", "secao"),
-        paragrafo(f"<b>1.</b> {HIDRONIO}. A água recebe um próton do HCl e se torna hidrônio. A parte restante do HCl forma o cloreto."),
-        paragrafo(f"<b>2.</b> {HIDROXIDO}. O hidróxido e o sódio eram íons no sólido. Na dissociação, ficam separados e hidratados."),
-        paragrafo(f"<b>3.</b> {CALCIO}. Há 1 Ca, 2 O e 2 H de cada lado. As cargas +2, {MENOS}1 e {MENOS}1 somam zero."),
-        paragrafo("<b>4.</b> NaCl fornece íons sódio e cloreto móveis. A sacarose permanece molecular quando dissolvida. Nas condições do modelo, a solução de NaCl deve conduzir melhor."),
-        paragrafo("<b>5.</b> A é ácida (hidrônio) e B é básica (hidróxido), de acordo com as mudanças no tornassol. C também tem íons móveis. Uma solução de sal é compatível com a observação, mas os resultados dos papéis não confirmam neutralidade. Uma medida de pH é uma investigação adicional."),
-        paragrafo("<b>6.</b> Sim. Força, no caso de um ácido, descreve sua tendência a ionizar em água. Concentração descreve a quantidade de soluto por volume. Uma solução diluída pode conter um ácido forte."),
-        paragrafo("Bilhete de saída", "secao"),
-        paragrafo(HCL + f". O íon procurado é {HIDRONIO}. NaCl fornece íons móveis, mas a sua dissociação não fornece o hidróxido que caracteriza a dissolução do NaOH."),
-        paragrafo("<b>Critério formativo.</b> Observe se o aluno conservou átomos e cargas, identificou o íon pertinente e distinguiu condução de basicidade. Se houver confusão, retome os casos de NaCl e NaOH no simulador."),
-        paragrafo("Referências", "secao"),
-        paragrafo("Martha Reis Marques da Fonseca, <i>Química</i>, v. 1, 1ª ed., Ática, 2013, cap. 18, p. 283–293 (numeração impressa). Sedu ES, <i>Orientações Curriculares 2026 — Química</i>, p. 21–22."),
+        paragrafo(f"<b>1.</b> {HIDRONIO} caracteriza o meio ácido e {HIDROXIDO}, o básico. O primeiro se forma quando a água recebe o próton do HCl. No NaOH, sódio e hidróxido se separam do sólido."),
+        paragrafo("<b>2.</b> Grau de ionização = 8/20 = 0,40 = 40%. O grau depende das condições, incluindo concentração e temperatura."),
+        paragrafo("<b>3.</b> HNO<sub>3</sub>: oxiácido, monoácido. H<sub>2</sub>S: hidrácido, diácido. H<sub>3</sub>PO<sub>4</sub>: oxiácido, triácido. No H<sub>3</sub>PO<sub>3</sub>, apenas dois H estão ligados a O; o H ligado diretamente a P não participa dessas ionizações."),
+        paragrafo("<b>4.</b> HBr: ácido bromídrico (hidrácido). HNO<sub>2</sub>: ácido nitroso. HClO<sub>4</sub>: ácido perclórico. H<sub>2</sub>CO<sub>3</sub>: ácido carbônico. Nos ácidos nitroso e nítrico, o NOX do N é +3 e +5, respectivamente."),
+        paragrafo("<b>5.</b> KOH: hidróxido de potássio, monobase. Ba(OH)<sub>2</sub>: hidróxido de bário, dibase. Fe(OH)<sub>2</sub>: hidróxido de ferro(II), dibase. Fe(OH)<sub>3</sub>: hidróxido de ferro(III), tribase. Ferro(II) também é ferroso; ferro(III), férrico."),
+        paragrafo("<b>6.</b> Respostas possíveis: HCl, ácido clorídrico, no suco gástrico; NaOH, hidróxido de sódio, na fabricação de sabões. Aceite os demais exemplos quando fórmula, nome e aplicação forem coerentes."),
+        paragrafo("<b>7.</b> Na reação com amônia, H<sub>2</sub>O doa o próton e NH<sub>3</sub> o aceita, pelo modelo de Brønsted–Lowry. Na reação com BF<sub>3</sub>, NH<sub>3</sub> fornece o par de elétrons e BF<sub>3</sub> o aceita, pelo modelo de Lewis."),
+        paragrafo("<b>8.</b> A é ácida e B básica, pelas mudanças no tornassol. Indicam-se hidrônio e hidróxido, respectivamente. Em C, a corrente indica íons móveis. Os papéis, sozinhos, não confirmam neutralidade. Meça o pH para obter informação adicional."),
+        paragrafo("Como avaliar a síntese", "secao"),
+        paragrafo("A resposta deve indicar o processo ou a partícula característica, identificar o modelo e usar um exemplo da aula. Se a turma confundir hidratação com formação de íons, compare HCl e NaOH novamente na simulação."),
+        paragrafo("<b>Referências:</b> Prof. Luel Maximiano, <i>Aula 5 — Funções Inorgânicas</i>; Martha Reis Marques da Fonseca, <i>Química</i>, v. 1, Ática, 2013, cap. 18; Sedu ES, <i>Orientações Curriculares 2026 — Química</i>, p. 21–22."),
     ]
 
 

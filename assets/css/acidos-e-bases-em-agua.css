@@ -5,6 +5,19 @@
 
 .deck-acidos h2 { font-size: clamp(1.85rem, 3.7vw, 3.45rem); text-wrap: balance; }
 .deck-acidos sub, .deck-acidos sup { line-height: 0; }
+.figuras-definicoes { position: absolute; pointer-events: none; }
+.capa-ilustrada { grid-template-columns: minmax(0, 2.4fr) minmax(12rem, 1fr); align-items: center; }
+.capa-ilustrada h1 { font-size: clamp(2.6rem, 6.1vw, 5rem); line-height: 1.02; margin-block: .55rem; }
+.capa-texto :is(.credito, .nota) { margin-top: .9rem; }
+.capa-ions { display: grid; gap: .65rem; }
+.capa-ions .cartao { display: flex; flex-wrap: wrap; gap: .2rem .65rem; align-items: baseline; }
+.capa-ions strong { font-size: clamp(1.7rem, 4vw, 3.35rem); }
+.capa-ions .cartao-acido strong { color: var(--acido); }
+.capa-ions .cartao-base strong { color: var(--base); }
+.capa-ilustrada .acoes-aula { grid-column: 1 / -1; }
+.acompanhamento { display: grid; gap: .65rem; }
+.acompanhamento .cartao { padding-block: .7rem; }
+.acompanhamento h3 { margin-bottom: .3rem; }
 .equacao-em-partes {
   display: flex;
   flex-wrap: wrap;
@@ -17,6 +30,52 @@
 .tres-cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .quadros-funcoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .deck-acidos :is(.tres-cartoes, .quadros-funcoes) .cartao { padding: .85rem 1rem; }
+.quatro-funcoes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .6rem;
+}
+.quatro-funcoes .cartao { display: grid; gap: .25rem; padding: .65rem .8rem; }
+.quatro-funcoes span, .exemplo-formula { font-variant-numeric: lining-nums; color: var(--secundaria); }
+.ilustrada {
+  display: grid;
+  grid-template-columns: clamp(3.5rem, 7vw, 5.75rem) minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+}
+.ilustrada p { font-size: clamp(1rem, 2.55vh, 1.15rem); }
+.ilustrada .exemplo-formula { margin-bottom: .28rem; font-weight: 700; }
+.figura-icone {
+  --fig-preenchimento: var(--destaque);
+  width: 100%;
+  height: auto;
+  color: var(--acento);
+  background: var(--bg);
+  border-radius: .8rem;
+  padding: .32rem;
+}
+.cartao-acido .figura-icone { --fig-preenchimento: #f4d4c8; color: var(--acido); background: #fff4ef; }
+.cartao-base .figura-icone { --fig-preenchimento: #cadff4; color: var(--base); background: #eef6ff; }
+.figura-estrutura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr); align-items: center; gap: .75rem; }
+.diagrama-estrutura { display: block; width: 100%; max-height: 12rem; }
+.formula-destaque { font-size: clamp(1.65rem, 4vw, 2.2rem); margin-bottom: .35rem; }
+.moleculas-alpha { display: flex; flex-wrap: wrap; gap: .45rem; }
+.moleculas-alpha span {
+  display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
+  background: var(--paper); border: 1px solid var(--borda); border-radius: 50%; font-weight: 700;
+}
+.moleculas-alpha .ionizada { background: var(--investigacao-fundo); color: var(--investigacao); border-color: var(--investigacao); }
+.diagrama-transferencia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.25fr);
+  gap: .45rem;
+  text-align: center;
+  align-items: center;
+}
+.diagrama-transferencia strong { font-size: clamp(1.08rem, 3vw, 1.85rem); }
+.diagrama-transferencia small { display: block; color: var(--secundaria); font-size: clamp(.72rem, 2.3vw, 1rem); }
+.seta-figura { color: var(--acento); font-weight: 750; }
+.sintese-aula .cartao p { font-size: clamp(1rem, 2.55vh, 1.18rem); }
 .nota-curta { font-size: clamp(.92rem, 2.2vh, 1.08rem); color: var(--secundaria); }
 .passos { margin: 0; padding-inline-start: 1.25em; }
 .acoes-aula { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
@@ -71,6 +130,11 @@
 @media (max-width: 700px) {
   .deck-acidos .slide-inner { padding-block: 1.25rem 2rem; }
   .deck-acidos .formula { font-size: clamp(1rem, 4.5vw, 1.25rem); }
-  .deck-acidos :is(.tres-cartoes, .quadros-funcoes, .sim-particulas) { grid-template-columns: 1fr; }
+  .deck-acidos :is(.tres-cartoes, .quadros-funcoes, .sim-particulas, .figura-estrutura, .capa-ilustrada) { grid-template-columns: 1fr; }
+  .capa-ions, .quatro-funcoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capa-ions .cartao { padding: .55rem .7rem; font-size: 1rem; }
+  .acompanhamento .equacao-em-partes { font-size: clamp(1rem, 4.6vw, 1.18rem); }
+  .aplicacoes .ilustrada { padding: .68rem .8rem; }
+  .ilustrada h3 { font-size: 1.12rem; }
   .sim-particulas canvas { height: 12rem; }
 }

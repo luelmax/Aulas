@@ -12,7 +12,7 @@ O planejamento curricular fica em `planejamento.html`, com tópicos das três s�
 
 ## Primeira aula de Funções inorgânicas
 
-Abra a aula **Ácidos e bases em água** pelo catálogo ou pelo arquivo [aulas/1-serie/acidos-e-bases-em-agua.html](aulas/1-serie/acidos-e-bases-em-agua.html). A aula tem dois períodos sugeridos, uma simulação de partículas, perguntas com devolutiva, atividade em grupo e bilhete de saída. Em [atividades/1-serie/](atividades/1-serie/), estão a ficha do estudante e o roteiro com gabarito do professor. A fonte dos materiais é [materiais/fontes/acidos-e-bases-em-agua.py](materiais/fontes/acidos-e-bases-em-agua.py), que gera os PDFs com ReportLab.
+Abra **Funções inorgânicas — Ácidos e bases** pelo catálogo ou pelo arquivo [aulas/1-serie/acidos-e-bases-em-agua.html](aulas/1-serie/acidos-e-bases-em-agua.html). A versão de 36 slides segue a Aula 5 do professor, com três períodos sugeridos, exemplos ilustrados, simulação, exercícios e síntese final. Em [atividades/1-serie/](atividades/1-serie/), estão a ficha do estudante e o roteiro com gabarito. A fonte dos materiais é [materiais/fontes/acidos-e-bases-em-agua.py](materiais/fontes/acidos-e-bases-em-agua.py), que gera os PDFs com ReportLab.
 
 ## Modelo offline
 
