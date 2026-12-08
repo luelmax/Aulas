@@ -24,7 +24,7 @@ Este projeto atende estudantes do ensino médio da Sedu ES. As aulas devem funci
 | --- | --- |
 | `docs/ia/03-componentes.md` | Ao editar o modelo ou criar um slide com navegação, pergunta ou fórmula. |
 | `docs/ia/01-didatica.md` (Fase 3) | Ao planejar sequência, duração e divisão da aula. |
-| `docs/ia/02-identidade-visual.md` (Fase 2) | Ao alterar paleta, fontes ou ilustrações. |
+| `docs/ia/02-identidade-visual.md` | Ao alterar paleta, fontes ou ilustrações. |
 | `docs/ia/04-pipeline-aula.md` (Fase 4) | Ao gerar e testar aulas. |
 | `docs/ia/05-materiais.md` (Fase 6) | Ao preparar materiais imprimíveis. |
 | `docs/ia/06-curriculo.md` (Fase 5) | Ao vincular séries, tópicos e habilidades. |

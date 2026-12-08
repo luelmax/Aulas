@@ -1,0 +1,20 @@
+:root {
+  color-scheme: light;
+  --bg: #eef7f2;
+  --paper: #fff;
+  --ink: #192d2a;
+  --secundaria: #3c5550;
+  --acento: #1b5d50;
+  --destaque: #dcefe6;
+  --borda: #8dac9f;
+  --investigacao: #563293;
+  --investigacao-ink: #24183d;
+  --investigacao-fundo: #f2edff;
+  --investigacao-borda: #a88dc9;
+  --acido: #833829;
+  --base: #174d7a;
+  --sombra: 0 10px 32px #24394f0c;
+  --raio: 1rem;
+  --font-head: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+}

@@ -1,16 +1,4 @@
 :root {
-  color-scheme: light;
-  --bg: #f5f6f7;
-  --paper: #fff;
-  --ink: #202731;
-  --secundaria: #475566;
-  --acento: #254b6f;
-  --destaque: #eaf1f8;
-  --borda: #cbd3db;
-  --sombra: 0 10px 32px #24394f0c;
-  --raio: 0.75rem;
-  --font-head: system-ui, sans-serif;
-  --font-body: system-ui, sans-serif;
   --controle: 3.75rem;
   --progresso: 0.25rem;
 }
@@ -45,7 +33,7 @@ li + li { margin-top: 0.55em; }
   padding: clamp(1.25rem, 5vw, 5rem);
   margin-inline: auto;
 }
-.s-cover { background: var(--paper); }
+.s-cover { background: var(--destaque); }
 .contexto { color: var(--acento); font-size: 1rem; font-weight: 700; }
 .subtitulo { color: var(--secundaria); font-size: clamp(1.3rem, 3.5vh, 2rem); }
 .credito, .nota { color: var(--secundaria); font-size: 1rem; }
@@ -59,12 +47,29 @@ li + li { margin-top: 0.55em; }
   box-shadow: var(--sombra);
 }
 .cartao h3 { margin-bottom: 0.5rem; }
+.cartao-acido { --cor-conceito: var(--acido); }
+.cartao-base { --cor-conceito: var(--base); }
+.cartao-acido, .cartao-base { border-top: .24rem solid var(--cor-conceito); }
+.cartao-acido h3, .cartao-base h3 { color: var(--cor-conceito); }
 .formula { overflow-x: auto; }
 .formula .katex-display { margin: 0; }
+.s-investigacao {
+  background: var(--investigacao-fundo);
+  color: var(--investigacao-ink);
+}
+.s-investigacao :is(.contexto, h2) { color: var(--investigacao); }
+.s-investigacao h2 { max-width: 28ch; }
+.pista, .answer {
+  padding: .65rem .9rem;
+  border-inline-start: .24rem solid var(--investigacao);
+  border-radius: .25rem var(--raio) var(--raio) .25rem;
+  background: var(--paper);
+}
+.pista { max-width: 57ch; }
 .quiz, .opcoes { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0.6rem; }
 .quiz { flex-direction: column; }
 .resposta { min-width: 0; }
-.answer { margin-top: 0.35rem; font-size: 0.9em; }
+.answer { max-width: 66ch; font-size: 0.9em; }
 
 button {
   min-height: 2.75rem;
@@ -80,6 +85,12 @@ button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 button:disabled { opacity: 0.56; cursor: default; }
 .opt[aria-pressed="true"] { background: var(--destaque); box-shadow: inset 0 0 0 2px var(--acento); }
 .reveal, #proximo { color: var(--paper); background: var(--acento); border-color: var(--acento); }
+.s-investigacao .opt { border-color: var(--investigacao-borda); }
+.s-investigacao .opt[aria-pressed="true"] {
+  background: var(--investigacao-fundo);
+  box-shadow: inset 0 0 0 2px var(--investigacao);
+}
+.s-investigacao .reveal { background: var(--investigacao); border-color: var(--investigacao); }
 .controles {
   min-height: var(--controle);
   display: grid;

@@ -1,23 +1,10 @@
-:root {
-  color-scheme: light;
-  --bg: #f5f6f7;
-  --paper: #fff;
-  --ink: #202731;
-  --secundaria: #475566;
-  --acento: #254b6f;
-  --destaque: #eaf1f8;
-  --borda: #cbd3db;
-  --raio: 0.9rem;
-  --fonte: system-ui, sans-serif;
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
   margin: 0;
   color: var(--ink);
   background: var(--bg);
-  font: 1rem/1.55 var(--fonte);
+  font: 1rem/1.55 var(--font-body);
 }
 
 .largura { width: min(100% - 2.5rem, 64rem); margin-inline: auto; }
@@ -33,14 +20,23 @@ body {
 }
 .assinatura span + span { color: var(--secundaria); font-size: 0.875rem; }
 
-.inicio { padding-block: clamp(2.25rem, 8vw, 6.5rem); }
-.apresentacao { margin-bottom: clamp(1.75rem, 5vw, 3.75rem); }
+.inicio { padding-block: clamp(1.25rem, 5vw, 4.25rem); }
+.apresentacao {
+  margin-bottom: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.2rem, 4.5vw, 3.5rem);
+  border-radius: var(--raio);
+  border: 1px solid var(--investigacao-borda);
+  border-inline-start: .3rem solid var(--investigacao);
+  background: var(--investigacao-fundo);
+  color: var(--investigacao-ink);
+}
 p, h1, h2 { margin: 0; }
 .serie, .tipo { color: var(--acento); font-size: 0.875rem; font-weight: 700; }
-h1, h2 { line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
-h1 { font-size: clamp(2.55rem, 7.2vw, 5.25rem); margin-block: 0.55rem 0.85rem; }
+.serie { color: var(--investigacao); }
+h1, h2 { font-family: var(--font-head); line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 7.2vw, 5.1rem); margin-block: 0.55rem 0.85rem; }
 h2 { font-size: clamp(1.65rem, 3.3vw, 2.6rem); margin-block: 0.4rem 0.65rem; }
-.introducao { max-width: 48ch; color: var(--secundaria); font-size: clamp(1.05rem, 2vw, 1.35rem); }
+.introducao { max-width: 48ch; font-size: clamp(1.05rem, 2vw, 1.35rem); }
 
 .aula {
   display: grid;
@@ -52,7 +48,7 @@ h2 { font-size: clamp(1.65rem, 3.3vw, 2.6rem); margin-block: 0.4rem 0.65rem; }
   border: 1px solid var(--borda);
   border-top: 0.3rem solid var(--acento);
   border-radius: var(--raio);
-  box-shadow: 0 10px 32px #24394f0c;
+  box-shadow: var(--sombra);
 }
 .conteudo > p:last-child { max-width: 56ch; color: var(--secundaria); }
 .abrir {
