@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f6f7;
+  --paper: #fff;
+  --ink: #202731;
+  --secundaria: #475566;
+  --acento: #254b6f;
+  --destaque: #eaf1f8;
+  --borda: #cbd3db;
+  --raio: 0.9rem;
+  --fonte: system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font: 1rem/1.55 var(--fonte);
+}
+
+.largura { width: min(100% - 2.5rem, 64rem); margin-inline: auto; }
+.cabecalho { background: var(--paper); border-bottom: 1px solid var(--borda); }
+.assinatura {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  padding-block: 1rem;
+  font-weight: 650;
+}
+.assinatura span + span { color: var(--secundaria); font-size: 0.875rem; }
+
+.inicio { padding-block: clamp(2.25rem, 8vw, 6.5rem); }
+.apresentacao { margin-bottom: clamp(1.75rem, 5vw, 3.75rem); }
+p, h1, h2 { margin: 0; }
+.serie, .tipo { color: var(--acento); font-size: 0.875rem; font-weight: 700; }
+h1, h2 { line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
+h1 { font-size: clamp(2.55rem, 7.2vw, 5.25rem); margin-block: 0.55rem 0.85rem; }
+h2 { font-size: clamp(1.65rem, 3.3vw, 2.6rem); margin-block: 0.4rem 0.65rem; }
+.introducao { max-width: 48ch; color: var(--secundaria); font-size: clamp(1.05rem, 2vw, 1.35rem); }
+
+.aula {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.5rem;
+  padding: clamp(1rem, 4vw, 2.25rem);
+  background: var(--paper);
+  border: 1px solid var(--borda);
+  border-top: 0.3rem solid var(--acento);
+  border-radius: var(--raio);
+  box-shadow: 0 10px 32px #24394f0c;
+}
+.conteudo > p:last-child { max-width: 56ch; color: var(--secundaria); }
+.abrir {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.2rem;
+  color: var(--paper);
+  background: var(--acento);
+  border: 1px solid var(--acento);
+  border-radius: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.abrir:hover { color: var(--acento); background: var(--destaque); }
+.abrir:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+
+@media (max-width: 36rem) {
+  .aula { grid-template-columns: 1fr; }
+  .largura { width: calc(100% - 2rem); }
+}
