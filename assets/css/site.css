@@ -73,3 +73,54 @@ h2 { font-size: clamp(1.65rem, 3.3vw, 2.6rem); margin-block: 0.4rem 0.65rem; }
   .aula { grid-template-columns: 1fr; }
   .largura { width: calc(100% - 2rem); }
 }
+
+/* Página inicial: abas por série, seções e cartões de aula */
+.series { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .2rem .8rem; }
+.series button, .secoes button {
+  min-height: 2.75rem;
+  padding: .5rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--acento);
+  background: var(--paper);
+  border: 1px solid var(--acento);
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.series button[aria-selected="true"] { color: var(--paper); background: var(--acento); }
+.secoes { display: flex; gap: .4rem; flex-wrap: wrap; }
+.secoes button { min-height: 2.4rem; padding: .35rem .9rem; font-size: .95rem; color: var(--investigacao); border-color: var(--investigacao-borda); }
+.secoes button[aria-pressed="true"] { color: var(--paper); background: var(--investigacao); border-color: var(--investigacao); }
+.series button:focus-visible, .secoes button:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+.resumo { margin-block: 1rem .4rem; color: var(--secundaria); }
+.bloco-trimestre { margin-top: 1.6rem; padding-top: .6rem; border-top: 1px solid var(--borda); }
+.bloco-trimestre h2 { font-size: clamp(1.45rem, 3vw, 2.1rem); }
+.bloco-unidade h3 { margin: 1rem 0 .55rem; font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--acento); }
+.cartao-aula {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .6rem 1.2rem;
+  margin-bottom: .6rem;
+  padding: .85rem 1.1rem;
+  background: var(--paper);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+.cartao-aula.publicada { border-inline-start: .3rem solid var(--acento); box-shadow: var(--sombra); }
+.cartao-aula h4 { margin: 0; font-size: 1.08rem; line-height: 1.25; }
+.cartao-aula .topicos { margin-top: .25rem; color: var(--secundaria); font-size: .9rem; }
+.cartao-aula .lado { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }
+.duracao { font-size: .82rem; color: var(--secundaria); }
+.em-preparo { font-size: .85rem; font-weight: 650; color: var(--secundaria); padding: .3rem .7rem; border: 1px dashed var(--borda); border-radius: .5rem; }
+.abrir.secundario { color: var(--acento); background: var(--paper); }
+.abrir.secundario:hover { background: var(--destaque); }
+.materiais { margin: .45rem 0 0; padding-left: 1.2rem; }
+.materiais li { margin: .2rem 0; }
+.materiais a { color: var(--acento); font-weight: 650; text-underline-offset: .15em; }
+.formato { color: var(--secundaria); font-size: .85rem; }
+.vazio { padding: 1rem; border: 1px dashed var(--borda); border-radius: var(--raio); background: var(--paper); }
+@media (max-width: 36rem) {
+  .cartao-aula { grid-template-columns: 1fr; }
+  .cartao-aula .lado { align-items: flex-start; }
+}

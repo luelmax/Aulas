@@ -21,3 +21,22 @@ O KaTeX 0.19.1 veio da [distribuição oficial no npm](https://www.npmjs.com/pac
 | Arquivo | Ativação e controles | Modelo |
 | --- | --- | --- |
 | assets/js/sims/particulas-em-agua.js | Contêiner [data-particulas]; canvas [data-particulas-cena]; controles de amostra, quantidade e estado antes/em água. | Compara ionização de HCl, dissociação de NaOH e NaCl e dissolução molecular da sacarose. A leitura textual acompanha o canvas. |
+
+## Recursos comuns das aulas
+
+Todos estão em `assets/css/aula.css` e `assets/js/aula.js` (ou `assets/js/sims/passos.js`), prontos para qualquer aula.
+
+- **Índice de slides:** criado automaticamente pelo motor (botão "Índice" e tecla `I`). Lista os slides pelo `aria-label` e separa as partes pelos slides de pausa.
+- **Links por id:** dê `id="s-..."` ao slide e use `<a href="#s-...">`. O link continua certo quando slides entram ou saem; prefira isso a `#12`.
+- **Partes na capa:** `<nav class="acoes-aula"><ol class="partes"><li><a href="#s-...">1 · Título <small>50 min</small></a></li>…</ol></nav>`.
+- **Pausa entre períodos:** `<section class="slide s-pausa">` com `.retomada` (cartões de perguntas para abrir o próximo período). Não conta na estimativa de duração.
+- **Previsão e retomada:** no começo, frases para a turma marcar C ou D; no fim, um slide que volta a elas com o veredito (`.previsoes`, na CSS da aula de ácidos e bases como exemplo).
+- **"Muita gente pensa que…":** `<div class="mito"><div class="pensa"><span class="rotulo">Muita gente pensa que…</span>…</div><div class="verdade"><span class="rotulo">Na verdade</span>…</div></div>`.
+- **Exemplo resolvido:** `<ol class="resolucao">` com cada passo em `<li class="frag"><span>…</span></li>`; o último pode usar `<span class="resultado">`.
+- **Retorno do quiz:** ao revelar, a opção correta ganha "✓ correta" e a escolhida errada "✗ sua escolha" (texto, não só cor). Coloque `data-explica="…"` nas alternativas erradas para comentar o engano.
+- **Figura em passos:** `<div class="anim" data-passos>` com um SVG `data-passos-figura` (o CSS reage a `svg[data-passo="n"]`), botões `data-passos-anterior/proximo/reiniciar`, contador, leitura `aria-live` e `<ol hidden data-passos-textos>` com o texto de cada passo. Inclua `assets/js/sims/passos.js`. Veja a ionização do HCl em `aulas/1-serie/acidos-e-bases-em-agua.html`.
+- **Pergunta de saída:** um último `.quiz` individual, curto, que verifica o objetivo principal.
+
+## Página inicial e dados
+
+`index.html` (com `assets/js/inicio.js`) e `planejamento.html` leem `assets/data/conteudos.js` (o planejamento) e `assets/data/publicadas.js` (o que já foi publicado: endereço, duração e materiais). Não edite `publicadas.js` à mão: use `ferramentas/registrar_topico.py`. A chave de cada aula é o título exatamente como em `conteudos.js`.

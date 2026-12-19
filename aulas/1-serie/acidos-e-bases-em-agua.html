@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Aula interativa de Química sobre ácidos e bases em água, modelo de Arrhenius, ionização e dissociação.">
   <title>Funções inorgânicas · Ácidos e bases</title>
-  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=1">
-  <link rel="stylesheet" href="../../assets/css/tema.css?v=1">
-  <link rel="stylesheet" href="../../assets/css/aula.css?v=2">
-  <link rel="stylesheet" href="../../assets/css/acidos-e-bases-em-agua.css?v=2">
-  <script defer src="../../assets/vendor/katex/katex.min.js?v=1"></script>
-  <script defer src="../../assets/vendor/katex/mhchem.min.js?v=1"></script>
-  <script defer src="../../assets/vendor/katex/auto-render.min.js?v=1"></script>
-  <script defer src="../../assets/js/aula.js?v=1"></script>
-  <script defer src="../../assets/js/sims/particulas-em-agua.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/tema.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/aula.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/acidos-e-bases-em-agua.css?v=7">
+  <script defer src="../../assets/vendor/katex/katex.min.js?v=7"></script>
+  <script defer src="../../assets/vendor/katex/mhchem.min.js?v=7"></script>
+  <script defer src="../../assets/vendor/katex/auto-render.min.js?v=7"></script>
+  <script defer src="../../assets/js/aula.js?v=7"></script>
+  <script defer src="../../assets/js/sims/particulas-em-agua.js?v=7"></script>
+  <script defer src="../../assets/js/sims/passos.js?v=7"></script>
 </head>
 <body>
   <svg class="figuras-definicoes" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs>
@@ -43,13 +44,19 @@
           <div class="cartao cartao-acido"><strong>H<sub>3</sub>O<sup>+</sup></strong><span>Hidrônio</span></div>
           <div class="cartao cartao-base"><strong>OH<sup>−</sup></strong><span>Hidróxido</span></div>
         </div>
-        <div class="acoes-aula">
-          <a href="#10">Ácidos</a><a href="#22">Bases</a><a href="#27">Teorias</a><a href="#30">Exercícios</a><a href="#36">Síntese</a>
-        </div>
+        <nav class="acoes-aula" aria-label="Partes da aula">
+          <ol class="partes">
+            <li><a href="#s-pergunta">1 · Definições e ácidos <small>50 min</small></a></li>
+            <li><a href="#s-parte-2">2 · Nomes e bases <small>50 min</small></a></li>
+            <li><a href="#s-parte-3">3 · Teorias e prática <small>50 min</small></a></li>
+            <li><a href="#s-exercicios">Exercícios</a></li>
+            <li><a href="#s-sintese">Síntese</a></li>
+          </ol>
+        </nav>
       </div>
     </section>
 
-    <section class="slide s-investigacao" aria-label="Pergunta investigativa">
+    <section class="slide s-investigacao" id="s-pergunta" aria-label="Pergunta investigativa">
       <div class="slide-inner">
         <h2>O que o limão e o leite de magnésia têm em comum?</h2>
 
@@ -58,6 +65,19 @@
             <article class="cartao cartao-base ilustrada"><svg class="figura-icone" viewBox="0 0 96 96" role="img"><title>Frasco de leite de magnésia</title><use href="#fig-antiacido"></use></svg><div><h3>Leite de magnésia</h3><p>Uma suspensão com um componente básico.</p></div></article>
           </div>
           <p class="pista">Imagine que você tem apenas as fórmulas e um indicador. Que pistas usaria para reconhecer o caráter de cada amostra?</p>
+      </div>
+    </section>
+
+    <section class="slide s-investigacao" id="s-previsao" aria-label="Previsão da turma">
+      <div class="slide-inner">
+        <p class="contexto">Antes de começar · 3 min</p>
+        <h2>Concorda ou discorda?</h2>
+        <ol class="previsoes">
+          <li><strong>1.</strong> Toda substância com hidrogênio na fórmula é um ácido.</li>
+          <li><strong>2.</strong> Um ácido forte é o mesmo que um ácido concentrado.</li>
+          <li><strong>3.</strong> Ácido é perigoso; base é inofensiva.</li>
+        </ol>
+        <p class="pista">Anote no caderno <strong>C</strong> (concordo) ou <strong>D</strong> (discordo) para cada frase. Vamos voltar a elas no fim da aula.</p>
       </div>
     </section>
 
@@ -115,6 +135,50 @@
             </div>
           </div>
           <p class="pista frag"><strong>Observe a água:</strong> ela recebe o próton. Os outros produtos são os ânions cloreto e nitrato.</p>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Ionização do HCl passo a passo">
+      <div class="slide-inner">
+        <h2>O que acontece, partícula a partícula?</h2>
+        <div class="anim" data-passos>
+          <svg class="ionizacao" data-passos-figura viewBox="0 0 640 230" role="img" aria-labelledby="ion-titulo">
+            <title id="ion-titulo">Ionização do cloreto de hidrogênio em água, em três passos</title>
+            <defs><marker id="seta-par" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#563293"/></marker></defs>
+            <line class="lig fade ate-1" x1="170" y1="110" x2="252" y2="110"/>
+            <line class="lig fade so-2" x1="388" y1="110" x2="440" y2="110"/>
+            <g class="agua">
+              <line class="lig" x1="440" y1="110" x2="478" y2="78"/>
+              <line class="lig" x1="440" y1="110" x2="478" y2="142"/>
+              <g class="atomo"><circle cx="440" cy="110" r="32" fill="#f2b8ad"/><text x="440" y="110">O</text></g>
+              <g class="atomo"><circle cx="478" cy="78" r="20" fill="#fff"/><text x="478" y="78">H</text></g>
+              <g class="atomo"><circle cx="478" cy="142" r="20" fill="#fff"/><text x="478" y="142">H</text></g>
+              <g class="fade ate-1"><circle class="eletron" cx="400" cy="99" r="4.5"/><circle class="eletron" cx="400" cy="121" r="4.5"/></g>
+              <text class="rotulo fade ate-1" x="455" y="200">H₂O</text>
+            </g>
+            <g class="atomo"><circle cx="170" cy="110" r="38" fill="#bfe0c4"/><text x="170" y="110">Cl</text></g>
+            <g class="par-hcl"><circle class="eletron" cx="220" cy="97" r="4.5"/><circle class="eletron" cx="220" cy="123" r="4.5"/></g>
+            <g class="h-movel"><g class="atomo"><circle cx="252" cy="110" r="20" fill="#fff"/><text x="252" y="110">H</text></g></g>
+            <path class="fade so-1" d="M395 88 Q330 40 268 90" fill="none" stroke="#563293" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#seta-par)"/>
+            <text class="rotulo fade ate-1" x="211" y="200">HCl</text>
+            <g class="carga fade so-2"><circle cx="208" cy="66" r="16" fill="#22302c"/><text x="208" y="65">−</text></g>
+            <g class="carga fade so-2"><circle cx="502" cy="44" r="16" fill="#833829"/><text x="502" y="43">+</text></g>
+            <text class="rotulo fade so-2" x="170" y="200">Cl⁻ · cloreto</text>
+            <text class="rotulo fade so-2" x="450" y="200">H₃O⁺ · hidrônio</text>
+          </svg>
+          <div class="anim-ctr">
+            <button type="button" data-passos-anterior>← Passo anterior</button>
+            <span data-passos-contador></span>
+            <button type="button" class="reveal" data-passos-proximo>Próximo passo →</button>
+            <button type="button" data-passos-reiniciar>Recomeçar</button>
+          </div>
+          <p class="anim-leitura" data-passos-leitura aria-live="polite"></p>
+          <ol hidden data-passos-textos>
+            <li>Uma molécula de HCl e uma de água, ainda afastadas. H e Cl estão ligados por um par de elétrons compartilhado (os dois pontos).</li>
+            <li>A água se aproxima. O oxigênio tem pares de elétrons livres e atrai o hidrogênio do HCl (seta tracejada).</li>
+            <li>O H passa para a água <strong>sem o par de elétrons</strong>, isto é, como H<sup>+</sup>. Forma-se o hidrônio, H<sub>3</sub>O<sup>+</sup>, e o par fica com o cloro, que vira cloreto, Cl<sup>−</sup>.</li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -250,7 +314,31 @@
       </div>
     </section>
 
-    <section class="slide" aria-label="Ácidos importantes no cotidiano">
+    <section class="slide" aria-label="Força não é concentração">
+      <div class="slide-inner">
+        <h2>Ácido forte é o mesmo que ácido concentrado?</h2>
+        <div class="mito">
+          <div class="pensa"><span class="rotulo">Muita gente pensa que…</span><p>“Ácido forte” quer dizer “muito ácido no frasco”. Diluir um ácido forte o tornaria fraco.</p></div>
+          <div class="verdade"><span class="rotulo">Na verdade</span><p><strong>Força</strong> diz quanto do ácido dissolvido se ioniza. <strong>Concentração</strong> diz quanto ácido há em cada volume. Uma solução diluída de HCl continua sendo de um ácido forte; o vinagre é uma solução de um ácido fraco.</p></div>
+        </div>
+        <p class="pista frag">Pense em duas soluções com a mesma quantidade de ácido por litro: a de ácido forte tem muito mais H<sub>3</sub>O<sup>+</sup>, porque quase todas as moléculas se ionizaram.</p>
+      </div>
+    </section>
+
+    <section class="slide s-pausa" aria-label="Fim do 1º período">
+      <div class="slide-inner">
+        <p class="contexto">Pausa sugerida · fim do 1º período</p>
+        <h2>Para retomar no próximo período</h2>
+        <div class="retomada">
+          <div class="cartao">1. Que íon caracteriza um meio ácido em água? E um meio básico?</div>
+          <div class="cartao">2. Qual é a diferença entre <strong>ionização</strong> e <strong>dissociação</strong>? Dê um exemplo de cada.</div>
+          <div class="cartao">3. O que significa dizer que um ácido tem α = 30%?</div>
+        </div>
+        <p>Ficha do estudante: questões 1 a 3.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="s-parte-2" aria-label="Ácidos importantes no cotidiano">
       <div class="slide-inner">
         <h2>Quatro ácidos e suas aplicações</h2>
 
@@ -322,6 +410,19 @@
       </div>
     </section>
 
+    <section class="slide" aria-label="Exemplo resolvido: nome de um oxiácido">
+      <div class="slide-inner">
+        <p class="contexto">Exemplo resolvido</p>
+        <h2>Qual é o nome de \(\ce{H2SO3}\)?</h2>
+        <ol class="resolucao">
+          <li class="frag"><span>Há oxigênio na fórmula: é um <strong>oxiácido</strong>. O nome vem do elemento central, o enxofre.</span></li>
+          <li class="frag"><span>NOX do S: a soma das cargas é zero. \(2(+1) + x + 3(-2) = 0 \Rightarrow x = +4\).</span></li>
+          <li class="frag"><span>Compare com \(\ce{H2SO4}\), em que o S tem NOX +6 (ácido sulfúrico, <strong>-ico</strong>). Aqui o NOX é menor: <strong>-oso</strong>.</span></li>
+          <li class="frag"><span class="resultado">Ácido sulfuroso.</span></li>
+        </ol>
+      </div>
+    </section>
+
     <section class="slide" aria-label="Classificação das bases">
       <div class="slide-inner">
         <h2>Quantos grupos OH aparecem na fórmula?</h2>
@@ -361,6 +462,17 @@
       </div>
     </section>
 
+    <section class="slide" aria-label="Base também pode ser perigosa">
+      <div class="slide-inner">
+        <h2>Só o ácido é perigoso?</h2>
+        <div class="mito">
+          <div class="pensa"><span class="rotulo">Muita gente pensa que…</span><p>Ácido queima; base é suave e inofensiva.</p></div>
+          <div class="verdade"><span class="rotulo">Na verdade</span><p>O hidróxido de sódio da soda cáustica é corrosivo e causa queimaduras graves na pele e nos olhos. Já limão e vinagre contêm ácidos fracos, diluídos, que ingerimos todos os dias.</p></div>
+        </div>
+        <p class="pista frag">O risco depende da <strong>substância</strong>, da <strong>força</strong> e da <strong>concentração</strong>, não só de ser ácido ou base. Por isso, produtos de limpeza pedem luvas e nunca devem ser misturados.</p>
+      </div>
+    </section>
+
     <section class="slide" aria-label="Nomenclatura das bases de carga fixa">
       <div class="slide-inner">
         <h2>Como nomear hidróxidos de carga fixa?</h2>
@@ -379,7 +491,33 @@
       </div>
     </section>
 
-    <section class="slide" aria-label="Teoria de Brønsted–Lowry">
+    <section class="slide" aria-label="Exemplo resolvido: fórmula de uma base">
+      <div class="slide-inner">
+        <p class="contexto">Exemplo resolvido</p>
+        <h2>Qual é a fórmula do hidróxido de alumínio?</h2>
+        <ol class="resolucao">
+          <li class="frag"><span>O alumínio forma o cátion \(\ce{Al^3+}\) (carga fixa, por isso não há algarismo romano no nome).</span></li>
+          <li class="frag"><span>Cada hidróxido tem carga −1. Para anular +3, são necessários <strong>três</strong> \(\ce{OH-}\).</span></li>
+          <li class="frag"><span>Mais de um grupo OH vai entre parênteses: \(\ce{Al(OH)3}\).</span></li>
+          <li class="frag"><span class="resultado">\(\ce{Al(OH)3}\): uma tribase, pouco solúvel em água. Aparece em alguns antiácidos.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="slide s-pausa" aria-label="Fim do 2º período">
+      <div class="slide-inner">
+        <p class="contexto">Pausa sugerida · fim do 2º período</p>
+        <h2>Para retomar no próximo período</h2>
+        <div class="retomada">
+          <div class="cartao">1. Por que \(\ce{HNO2}\) termina em <em>-oso</em> e \(\ce{HNO3}\) em <em>-ico</em>?</div>
+          <div class="cartao">2. Dê o nome de \(\ce{Fe(OH)2}\) e de \(\ce{Fe(OH)3}\).</div>
+          <div class="cartao">3. Cite um ácido e uma base do cotidiano, com fórmula e uso.</div>
+        </div>
+        <p>Ficha do estudante: questões 4 a 6.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="s-parte-3" aria-label="Teoria de Brønsted–Lowry">
       <div class="slide-inner">
         <h2>Quem doa o próton e quem recebe?</h2>
 
@@ -423,7 +561,7 @@
       </div>
     </section>
 
-    <section class="slide s-investigacao" aria-label="Exercício de nomenclatura de ácidos">
+    <section class="slide s-investigacao" id="s-exercicios" aria-label="Exercício de nomenclatura de ácidos">
       <div class="slide-inner">
         <h2>Nomeie os quatro oxiácidos</h2>
 
@@ -431,8 +569,8 @@
           <div class="quiz">
             <div class="opcoes" role="group" aria-label="Alternativas do exercício 1">
               <button class="opt" type="button" aria-pressed="false" data-correct>Nítrico, cloroso, sulfúrico e fosfórico</button>
-              <button class="opt" type="button" aria-pressed="false">Nitroso, clórico, sulfuroso e fosfórico</button>
-              <button class="opt" type="button" aria-pressed="false">Nítrico, hipocloroso, sulfúrico e fosforoso</button>
+              <button class="opt" type="button" aria-pressed="false" data-explica="no HNO₃ o N tem o maior NOX (+5), então é nítrico; sulfuroso seria H₂SO₃.">Nitroso, clórico, sulfuroso e fosfórico</button>
+              <button class="opt" type="button" aria-pressed="false" data-explica="hipocloroso é HClO (Cl com NOX +1) e fosforoso é H₃PO₃; aqui são HClO₂ e H₃PO₄.">Nítrico, hipocloroso, sulfúrico e fosforoso</button>
             </div>
             <button class="reveal" type="button" aria-controls="resposta-1" aria-expanded="false">Revelar resposta</button>
             <div class="resposta" aria-live="polite"><p class="answer" id="resposta-1" hidden><strong>Nítrico, cloroso, sulfúrico e fosfórico.</strong> Justifique o nome do HClO<sub>2</sub> comparando-o com os demais oxiácidos do cloro.</p></div>
@@ -447,9 +585,9 @@
           <p>Antes de votar, escreva o nome dos quatro hidróxidos no caderno ou na ficha.</p>
           <div class="quiz">
             <div class="opcoes" role="group" aria-label="Alternativas do exercício 2">
-              <button class="opt" type="button" aria-pressed="false">\(\ce{KOH}\)</button>
-              <button class="opt" type="button" aria-pressed="false">\(\ce{Ba(OH)2}\)</button>
-              <button class="opt" type="button" aria-pressed="false">\(\ce{Fe(OH)2}\)</button>
+              <button class="opt" type="button" aria-pressed="false" data-explica="o potássio tem carga fixa +1: é hidróxido de potássio.">\(\ce{KOH}\)</button>
+              <button class="opt" type="button" aria-pressed="false" data-explica="o bário tem carga fixa +2: é hidróxido de bário.">\(\ce{Ba(OH)2}\)</button>
+              <button class="opt" type="button" aria-pressed="false" data-explica="dois OH⁻ equilibram Fe²⁺: é hidróxido de ferro(II).">\(\ce{Fe(OH)2}\)</button>
               <button class="opt" type="button" aria-pressed="false" data-correct>\(\ce{Fe(OH)3}\)</button>
             </div>
             <button class="reveal" type="button" aria-controls="resposta-2" aria-expanded="false">Revelar resposta</button>
@@ -466,8 +604,8 @@
           <div class="quiz">
             <div class="opcoes" role="group" aria-label="Alternativas do exercício 3">
               <button class="opt" type="button" aria-pressed="false" data-correct>Triácido, dibase, monoácido, diácido, monobase</button>
-              <button class="opt" type="button" aria-pressed="false">Triácido, monobase, diácido, monoácido, dibase</button>
-              <button class="opt" type="button" aria-pressed="false">Diácido, dibase, monoácido, triácido, monobase</button>
+              <button class="opt" type="button" aria-pressed="false" data-explica="Fe(OH)₂ tem dois grupos OH (dibase) e HNO₃ só um H ionizável (monoácido).">Triácido, monobase, diácido, monoácido, dibase</button>
+              <button class="opt" type="button" aria-pressed="false" data-explica="H₃PO₄ tem três H ligados a O, todos ionizáveis (triácido); H₂S tem dois (diácido).">Diácido, dibase, monoácido, triácido, monobase</button>
             </div>
             <button class="reveal" type="button" aria-controls="resposta-3" aria-expanded="false">Revelar resposta</button>
             <div class="resposta" aria-live="polite"><p class="answer" id="resposta-3" hidden><strong>Triácido, dibase, monoácido, diácido, monobase.</strong> Para os ácidos, conte os hidrogênios ionizáveis. Nos hidróxidos, conte os grupos OH.</p></div>
@@ -482,8 +620,8 @@
           <p>Na ligação N–B, o nitrogênio fornece um par de elétrons que o boro aceita.</p>
           <div class="quiz">
             <div class="opcoes" role="group" aria-label="Alternativas do exercício 4">
-              <button class="opt" type="button" aria-pressed="false">Arrhenius, pela liberação de OH⁻</button>
-              <button class="opt" type="button" aria-pressed="false">Brønsted–Lowry, pela transferência de H⁺</button>
+              <button class="opt" type="button" aria-pressed="false" data-explica="a reação nem acontece em água e nenhum OH⁻ é liberado.">Arrhenius, pela liberação de OH⁻</button>
+              <button class="opt" type="button" aria-pressed="false" data-explica="nenhum próton muda de lugar; o que se compartilha é um par de elétrons.">Brønsted–Lowry, pela transferência de H⁺</button>
               <button class="opt" type="button" aria-pressed="false" data-correct>Lewis, pelo compartilhamento do par doado</button>
             </div>
             <button class="reveal" type="button" aria-controls="resposta-4" aria-expanded="false">Revelar resposta</button>
@@ -523,7 +661,20 @@
       </div>
     </section>
 
-    <section class="slide" aria-label="Síntese da aula">
+    <section class="slide s-investigacao" aria-label="Retomada da pergunta e das previsões">
+      <div class="slide-inner">
+        <p class="contexto">De volta ao começo</p>
+        <h2>E agora: o que o limão e o leite de magnésia têm em comum?</h2>
+        <p class="pista frag">Os dois formam <strong>íons em água</strong>. O ácido cítrico do limão fornece H<sub>3</sub>O<sup>+</sup>; o \(\ce{Mg(OH)2}\) do leite de magnésia fornece OH<sup>−</sup>. Por isso um antiácido neutraliza o excesso de ácido no estômago.</p>
+        <ol class="previsoes">
+          <li class="frag">1. Toda substância com H é ácida. <span class="veredito"><strong>Falso.</strong> O metano, CH<sub>4</sub>, não é ácido, e no H<sub>3</sub>PO<sub>3</sub> um dos H não se ioniza.</span></li>
+          <li class="frag">2. Forte = concentrado. <span class="veredito"><strong>Falso.</strong> Força é quanto se ioniza; concentração é quanto há por volume.</span></li>
+          <li class="frag">3. Base é inofensiva. <span class="veredito"><strong>Falso.</strong> A soda cáustica (NaOH) é corrosiva; o risco depende da substância e da concentração.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="slide" id="s-sintese" aria-label="Síntese da aula">
       <div class="slide-inner">
         <h2>O que fica desta aula?</h2>
 
@@ -538,6 +689,22 @@
             <a href="../../atividades/1-serie/acidos-e-bases-em-agua-ficha.pdf">Ficha do estudante (PDF)</a>
             <a href="../../planejamento.html">Voltar ao planejamento</a>
           </div>
+      </div>
+    </section>
+    <section class="slide s-investigacao" aria-label="Pergunta de saída">
+      <div class="slide-inner">
+        <p class="contexto">Pergunta de saída · individual</p>
+        <h2>Qual solução tem mais H<sub>3</sub>O<sup>+</sup>?</h2>
+        <p class="pista">Duas soluções têm a <strong>mesma concentração</strong>: uma de ácido clorídrico (HCl) e outra de ácido acético, o ácido do vinagre.</p>
+        <div class="quiz">
+          <div class="opcoes" role="group" aria-label="Alternativas da pergunta de saída">
+            <button class="opt" type="button" aria-pressed="false" data-correct>A de HCl</button>
+            <button class="opt" type="button" aria-pressed="false" data-explica="o ácido acético é fraco: a maior parte das moléculas continua sem se ionizar.">A de ácido acético</button>
+            <button class="opt" type="button" aria-pressed="false" data-explica="mesma concentração não garante a mesma ionização; isso depende da força do ácido.">As duas têm a mesma quantidade</button>
+          </div>
+          <button class="reveal" type="button" aria-controls="resposta-saida" aria-expanded="false">Revelar resposta</button>
+          <div class="resposta" aria-live="polite"><p class="answer" id="resposta-saida" hidden><strong>A de HCl.</strong> Ele é um ácido forte e se ioniza quase totalmente; o ácido acético é fraco e se ioniza só em parte. A concentração igual não muda isso.</p></div>
+        </div>
       </div>
     </section>
   </main>

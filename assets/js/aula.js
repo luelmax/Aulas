@@ -110,6 +110,7 @@
 
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (document.querySelector('dialog.indice[open]') && !/^[iI]$/.test(event.key)) return;
     if (event.target.closest?.('input, select, textarea, [contenteditable="true"], [role="slider"]')) return;
     if (event.key === ' ' && event.target.closest?.('button, a, summary')) return;
     const action = shortcuts.get(event.key);
@@ -148,12 +149,118 @@
         options.forEach(item => item.setAttribute('aria-pressed', String(item === option)));
       });
     });
+    /* Ao revelar: marca a correta e, se a escolhida estiver errada, mostra por que (data-explica).
+       As marcas usam texto (✓ correta, ✗ sua escolha), não só cor. */
+    const explica = document.createElement('p');
+    explica.className = 'explica';
+    explica.hidden = true;
+    answer.after(explica);
+    function marcar(mostrar) {
+      const escolhida = options.find(item => item.getAttribute('aria-pressed') === 'true');
+      options.forEach(item => {
+        item.classList.toggle('certa', mostrar && item.hasAttribute('data-correct'));
+        item.classList.toggle('errada', mostrar && item === escolhida && !item.hasAttribute('data-correct'));
+        item.querySelector('.marca')?.remove();
+        if (mostrar && (item.hasAttribute('data-correct') || item === escolhida)) {
+          const marca = document.createElement('span');
+          marca.className = 'marca';
+          marca.textContent = item.hasAttribute('data-correct') ? ' ✓ correta' : ' ✗ sua escolha';
+          item.append(marca);
+        }
+      });
+      const motivo = mostrar && escolhida && !escolhida.hasAttribute('data-correct') ? escolhida.dataset.explica : '';
+      explica.textContent = motivo ? `Sobre a sua escolha: ${motivo}` : '';
+      explica.hidden = !motivo;
+    }
     reveal.addEventListener('click', () => {
       answer.hidden = !answer.hidden;
       reveal.setAttribute('aria-expanded', String(!answer.hidden));
       reveal.textContent = answer.hidden ? 'Revelar resposta' : 'Ocultar resposta';
+      marcar(!answer.hidden);
     });
+    options.forEach(option => option.addEventListener('click', () => { if (!answer.hidden) marcar(true); }));
   });
+
+  /* Links para um slide pelo id (<a href="#s-arrhenius">): continuam certos quando slides entram ou saem. */
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const alvo = slides.findIndex(slide => slide.id && `#${slide.id}` === link.getAttribute('href'));
+    if (alvo < 0) return;
+    event.preventDefault();
+    fecharIndice();
+    show(alvo);
+  });
+
+  /* Índice: lista todos os slides, separados em partes pelos slides de pausa (.s-pausa). Botão ou tecla I. */
+  const indice = document.createElement('dialog');
+  indice.className = 'indice';
+  indice.setAttribute('aria-label', 'Índice dos slides');
+  const lista = document.createElement('div');
+  let parte = 1;
+  let grupo = null;
+  const titulo = slide => slide.getAttribute('aria-label') || slide.querySelector('h1, h2')?.textContent.trim() || 'Slide';
+  const temPausa = slides.some(slide => slide.classList.contains('s-pausa'));
+  slides.forEach((slide, i) => {
+    if (!grupo || slide.classList.contains('s-pausa')) {
+      const secao = document.createElement('section');
+      const h = document.createElement('h2');
+      if (slide.classList.contains('s-pausa')) parte++;
+      h.textContent = temPausa ? `Parte ${parte}` : 'Slides';
+      secao.append(h);
+      grupo = document.createElement('ol');
+      secao.append(grupo);
+      lista.append(secao);
+    }
+    if (slide.classList.contains('s-pausa')) return;
+    const item = document.createElement('li');
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.innerHTML = `<span class="num">${i + 1}</span> `;
+    botao.append(titulo(slide));
+    botao.addEventListener('click', () => { fecharIndice(); show(i); });
+    item.append(botao);
+    grupo.append(item);
+  });
+  const fechar = document.createElement('button');
+  fechar.type = 'button';
+  fechar.className = 'fechar-indice';
+  fechar.textContent = 'Fechar';
+  fechar.addEventListener('click', () => fecharIndice());
+  const cab = document.createElement('div');
+  cab.className = 'indice-topo';
+  cab.innerHTML = '<p class="indice-titulo">Índice da aula</p>';
+  cab.append(fechar);
+  indice.append(cab, lista);
+  document.body.append(indice);
+  let botaoIndice = document.querySelector('#indice');
+  if (!botaoIndice) {
+    botaoIndice = document.createElement('button');
+    botaoIndice.id = 'indice';
+    botaoIndice.type = 'button';
+    botaoIndice.textContent = 'Índice';
+    botaoIndice.setAttribute('aria-haspopup', 'dialog');
+    start.after(botaoIndice);
+    const lado = document.createElement('div');
+    lado.className = 'controles-lado';
+    start.before(lado);
+    lado.append(start, botaoIndice);
+  }
+  function abrirIndice() {
+    if (!indice.showModal) return;
+    indice.showModal();
+    lista.querySelectorAll('button').forEach(b => b.removeAttribute('aria-current'));
+    const atual = lista.querySelectorAll('li button')[slides.slice(0, index + 1).filter(s => !s.classList.contains('s-pausa')).length - 1];
+    if (slides[index].classList.contains('s-pausa')) { indice.querySelector('.fechar-indice').focus(); return; }
+    atual?.setAttribute('aria-current', 'true');
+    atual?.focus();
+    atual?.scrollIntoView({ block: 'center' });
+  }
+  function fecharIndice() { if (indice.open) indice.close(); }
+  botaoIndice.addEventListener('click', abrirIndice);
+  indice.addEventListener('click', event => { if (event.target === indice) fecharIndice(); });
+  shortcuts.set('i', () => (indice.open ? fecharIndice() : abrirIndice()));
+  shortcuts.set('I', shortcuts.get('i'));
 
   window.renderMathInElement?.(deck, {
     delimiters: [

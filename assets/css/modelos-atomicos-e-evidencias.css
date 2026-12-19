@@ -1,0 +1,166 @@
+/* Aula: Modelos atômicos e evidências (1ª série). Cores: tema.css. */
+.deck-modelos .slide-inner {
+  gap: clamp(.6rem, 1.9vh, 1.2rem);
+  padding-block: clamp(1rem, 3.6vh, 2.4rem);
+}
+.deck-modelos h2 { font-size: clamp(1.8rem, 3.6vw, 3.3rem); text-wrap: balance; }
+.deck-modelos sub, .deck-modelos sup { line-height: 0; }
+.deck-modelos :is(a, .tabela-rolagem):focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+
+.figuras-definicoes { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+/* Cores dos modelos (sempre as mesmas em figuras, cartões e linha do tempo) */
+.deck-modelos {
+  --dalton: #6b5a45;
+  --thomson: #8a5a00;
+  --rutherford: #833829;
+  --bohr: #174d7a;
+  --atual: #563293;
+  --eletron: #174d7a;
+  --positivo: #b5442c;
+}
+
+/* Capa */
+.capa-modelos { grid-template-columns: minmax(0, 1.6fr) minmax(14rem, 1fr); align-items: center; }
+.capa-modelos h1 { font-size: clamp(2.6rem, 6vw, 4.9rem); line-height: 1.02; margin-block: .5rem; }
+.capa-modelos .credito, .capa-modelos .nota { margin-top: .7rem; }
+.capa-modelos .acoes-aula { grid-column: 1 / -1; }
+.capa-modelos svg { width: 100%; height: auto; }
+
+/* Figuras gerais */
+.fig { display: block; width: 100%; height: auto; }
+.fig text { font-family: var(--font-body); }
+.fig .t { font-size: 17px; font-weight: 650; fill: var(--ink); }
+.fig .t-p { font-size: 15px; fill: var(--secundaria); }
+.fig .t-c { text-anchor: middle; }
+.fig .contorno { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.fig .eletron { fill: var(--eletron); }
+.fig .eletron-txt { fill: #fff; font-size: 14px; font-weight: 800; text-anchor: middle; dominant-baseline: central; }
+.fig-caixa { max-height: 46vh; }
+.com-figura { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1rem; align-items: center; }
+.com-figura.figura-larga { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.com-figura .fig { max-height: 52vh; }
+.fig-quadro { padding: .6rem; background: var(--paper); border: 1px solid var(--borda); border-radius: var(--raio); }
+.legenda { font-size: .85em; color: var(--secundaria); }
+.texto-lista { display: grid; gap: .55rem; }
+.texto-lista p { font-size: clamp(1rem, 2.5vh, 1.2rem); }
+
+/* Cartões de modelo */
+.modelos-grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+.modelos-grade.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.modelo { border-top: .3rem solid var(--cor-modelo, var(--acento)); }
+.modelo h3 { color: var(--cor-modelo, var(--acento)); }
+.modelo-dalton { --cor-modelo: var(--dalton); }
+.modelo-thomson { --cor-modelo: var(--thomson); }
+.modelo-rutherford { --cor-modelo: var(--rutherford); }
+.modelo-bohr { --cor-modelo: var(--bohr); }
+.modelo-atual { --cor-modelo: var(--atual); }
+.explica-nao { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.explica-nao > div { padding: .6rem .85rem; border-radius: var(--raio); background: var(--paper); border: 1px solid var(--borda); font-size: clamp(.98rem, 2.4vh, 1.15rem); }
+.explica-nao .sim { border-left: .3rem solid var(--acento); }
+.explica-nao .nao { border-left: .3rem solid var(--acido); }
+.explica-nao strong { display: block; margin-bottom: .15rem; }
+.explica-nao .sim strong { color: var(--acento); }
+.explica-nao .nao strong { color: var(--acido); }
+
+/* Tabelas */
+.nota-curta { font-size: clamp(.9rem, 2.2vh, 1.06rem); color: var(--secundaria); }
+.acoes-aula { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.acoes-aula > a { color: var(--acento); background: var(--paper); border: 1px solid var(--borda); border-radius: .5rem; padding: .5rem .75rem; font-size: 1rem; font-weight: 650; }
+.tabela-rolagem { overflow-x: auto; }
+.tabela-aula { width: 100%; border-collapse: collapse; font-size: clamp(.92rem, 2.4vh, 1.15rem); }
+.tabela-aula caption { text-align: left; font-weight: 700; margin-bottom: .25rem; }
+.tabela-aula :is(th, td) { border: 1px solid var(--borda); padding: .4rem .6rem; text-align: left; vertical-align: top; }
+.tabela-aula tbody { background: var(--paper); }
+.tabela-aula .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.s-investigacao .tabela-aula :is(th, td) { border-color: var(--investigacao-borda); }
+
+/* Figuras em passos (passos.js) */
+.crookes { --t: 600ms; }
+.crookes .s { opacity: 0; transition: opacity var(--t) ease-in-out; }
+.crookes[data-passo="0"] .s0, .crookes[data-passo="1"] .s1, .crookes[data-passo="2"] .s2, .crookes[data-passo="3"] .s3 { opacity: 1; }
+.crookes .vidro { fill: #eef6ff; stroke: #22302c; stroke-width: 2.5; }
+.crookes .eletrodo { fill: #6b7c78; stroke: #22302c; stroke-width: 1.5; }
+.crookes .feixe { stroke: #3fa7ff; stroke-width: 7; stroke-linecap: round; fill: none; opacity: .75; }
+
+.rearranjo { --t: 800ms; }
+.rearranjo .at { transition: transform var(--t) ease-in-out; }
+.rearranjo .lig { transition: opacity var(--t) ease-in-out; stroke: #22302c; stroke-width: 5; stroke-linecap: round; }
+.rearranjo .antes { opacity: 1; }
+.rearranjo .depois { opacity: 0; }
+.rearranjo[data-passo="1"] .antes, .rearranjo[data-passo="2"] .antes { opacity: 0; }
+.rearranjo[data-passo="2"] .depois { opacity: 1; }
+.rearranjo .rot { transition: opacity var(--t) ease-in-out; }
+.rearranjo .rot-0 { opacity: 1; }
+.rearranjo .rot-1, .rearranjo .rot-2 { opacity: 0; }
+.rearranjo[data-passo="1"] .rot-0, .rearranjo[data-passo="2"] .rot-0 { opacity: 0; }
+.rearranjo[data-passo="1"] .rot-1 { opacity: 1; }
+.rearranjo[data-passo="2"] .rot-2 { opacity: 1; }
+.rearranjo .H circle { fill: #fff; stroke: #22302c; stroke-width: 2; }
+.rearranjo .O circle { fill: #f2b8ad; stroke: #22302c; stroke-width: 2; }
+.rearranjo .at text { font: 700 20px/1 var(--font-body); text-anchor: middle; dominant-baseline: central; fill: #111; }
+
+/* Colapso clássico do elétron: animação SMIL (pausada com movimento reduzido pelo script da página) */
+@media (prefers-reduced-motion: no-preference) { .crookes .feixe { animation: pulso 2.4s ease-in-out infinite; } }
+@keyframes pulso { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* Simulação de espalhamento */
+.sim-espalhamento { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(14rem, 1fr); gap: .9rem; align-items: start; }
+.sim-espalhamento canvas { display: block; width: 100%; height: clamp(12rem, 40vh, 19rem); background: #0f1e1b; border-radius: var(--raio); border: 1px solid var(--borda); touch-action: pan-y; }
+.sim-painel { display: grid; gap: .55rem; font-size: 1rem; }
+.sim-painel .opcoes-modelo { display: flex; flex-wrap: wrap; gap: .4rem; }
+.sim-painel .opcoes-modelo button[aria-pressed="true"] { color: var(--paper); background: var(--acento); border-color: var(--acento); }
+.contagem { display: grid; gap: .25rem; margin: 0; }
+.contagem div { display: flex; justify-content: space-between; gap: .6rem; padding: .3rem .55rem; background: var(--paper); border: 1px solid var(--borda); border-radius: .5rem; }
+.contagem dt { font-weight: 650; }
+.contagem dd { margin: 0; font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; font-weight: 800; }
+.contagem .volta dd { color: var(--acido); }
+
+/* Bohr */
+.sim-bohr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: .9rem; align-items: center; }
+.sim-bohr .fig { max-height: 46vh; }
+.sim-bohr .orbita { fill: none; stroke: var(--borda); stroke-width: 2; stroke-dasharray: 4 5; }
+.sim-bohr .nucleo { fill: var(--positivo); }
+.sim-bohr .el { fill: var(--eletron); transition: transform 600ms ease-in-out; }
+.sim-bohr .foton { transition: opacity 300ms; }
+.transicoes { display: flex; flex-wrap: wrap; gap: .4rem; }
+.transicoes button { font-variant-numeric: tabular-nums; }
+.transicoes button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--acento); background: var(--destaque); }
+.espectro { display: block; width: 100%; height: auto; border-radius: .5rem; }
+.leitura-bohr { min-height: 2.8em; color: var(--secundaria); font-size: .95em; }
+@media (prefers-reduced-motion: reduce) { .sim-bohr .el { transition: none; } }
+
+/* Escada × rampa, níveis */
+.niveis .nivel { stroke: var(--ink); stroke-width: 3; }
+
+/* Atividade */
+.materiais-grupo { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 0; list-style: none; }
+.materiais-grupo li { margin: 0; padding: .25rem .6rem; border: 1px solid var(--investigacao-borda); border-radius: 999px; background: var(--paper); font-size: .9em; }
+
+/* Previsões */
+.previsoes { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+.previsoes > li { margin: 0; padding: .55rem .9rem; background: var(--paper); border: 1px solid var(--borda); border-radius: var(--raio); }
+.previsoes .veredito { display: block; margin-top: .2rem; font-size: .9em; }
+.previsoes .veredito strong { color: var(--acido); }
+
+/* Linha do tempo */
+.linha-tempo { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; padding: 0; margin: 0; list-style: none; }
+.linha-tempo li { margin: 0; padding: .55rem .6rem; background: var(--paper); border: 1px solid var(--borda); border-top: .3rem solid var(--cor-modelo); border-radius: var(--raio); font-size: clamp(.85rem, 2.1vh, 1rem); display: grid; gap: .25rem; align-content: start; }
+.linha-tempo .ano { font-weight: 800; color: var(--cor-modelo); font-variant-numeric: tabular-nums; }
+.linha-tempo svg { width: 100%; height: auto; max-height: 13vh; }
+.linha-tempo .ev { color: var(--secundaria); }
+
+@media (max-width: 700px) {
+  .deck-modelos .slide-inner { padding-block: 1.25rem 2rem; }
+  .capa-modelos, .com-figura, .com-figura.figura-larga, .sim-espalhamento, .sim-bohr, .explica-nao { grid-template-columns: 1fr; }
+  .modelos-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modelos-grade.tres { grid-template-columns: 1fr; }
+  .linha-tempo { grid-template-columns: 1fr 1fr; }
+  .sim-espalhamento canvas { height: 13rem; }
+  .com-figura .fig, .sim-bohr .fig { max-height: none; }
+}
+
+/* Rearranjo: posição de cada átomo por passo (--p0, --p1, --p2 no HTML) */
+.rearranjo .at { transform: var(--p0); }
+.rearranjo[data-passo="1"] .at { transform: var(--p1); }
+.rearranjo[data-passo="2"] .at { transform: var(--p2); }

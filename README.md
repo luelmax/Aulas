@@ -8,6 +8,8 @@ No navegador, acesse [Aulas de Química](https://luelmax.github.io/Aulas/). Para
 
 O GitHub Pages serve a raiz da branch `main`. O arquivo `.nojekyll` mantém a publicação como arquivos estáticos.
 
+A página inicial lista as aulas de cada série por trimestre e unidade, com o botão **Abrir aula** nas que já foram publicadas, e reúne os materiais em PDF na aba **Materiais**.
+
 O planejamento curricular fica em `planejamento.html`, com tópicos das três séries organizados por trimestre. Edite os planos em `assets/data/conteudos.js`. Para ver a correspondência com o PDF da Sedu ES e os critérios de divisão, consulte [a referência curricular](docs/ia/06-curriculo.md).
 
 ## Primeira aula de Funções inorgânicas
@@ -26,3 +28,20 @@ Extraia o pacote inteiro e abra `aulas/modelo-de-aula.html` com dois cliques. Ma
 O modelo contém exemplos curtos de notação química para verificar a navegação e a renderização. A sequência da aula piloto, o visual definitivo, o catálogo completo e os materiais em PDF serão tratados nas fases indicadas no roteiro.
 
 O KaTeX 0.19.1, o módulo de química mhchem e suas fontes são distribuídos junto com o modelo. Consulte [o guia dos componentes](docs/ia/03-componentes.md) para os créditos.
+
+## Para quem produz as aulas (professores e IAs)
+
+O guia principal é o [AGENTS.md](AGENTS.md): regras, estrutura e o passo a passo de uma aula nova, com os guias detalhados em [docs/ia/](docs/ia/). `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` e `.cursor/rules/` apontam para ele, para que qualquer assistente siga as mesmas regras.
+
+Ferramentas (precisam de Python 3; nunca do estudante):
+
+```
+python3 -m pip install reportlab playwright
+python3 -m playwright install chromium
+
+python3 ferramentas/nova_aula.py 1 ligacoes-ionicas "Ligações iônicas"   # cria a aula a partir do modelo
+python3 ferramentas/testar_aula.py --todas --fotos capturas                # projetor, celular, offline
+python3 ferramentas/gerar_materiais.py                                     # PDFs de materiais/fontes/
+python3 ferramentas/registrar_topico.py "Ligações iônicas" 1 ligacoes-ionicas
+python3 ferramentas/atualizar_versao.py                                    # evita cache antigo
+```

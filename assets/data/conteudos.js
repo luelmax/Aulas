@@ -14,9 +14,10 @@ window.CONTEUDOS = (() => {
     45: 'EM13CNT309', 46: 'EM13CNT101QUIi/ES',
   };
 
-  function aula(titulo, paginas, topicos, abertura, verificacao, url) {
+  /* Endereço, duração e materiais das aulas publicadas ficam em publicadas.js. */
+  function aula(titulo, paginas, topicos, abertura, verificacao) {
     const habilidades = [...new Set(paginas.map(pagina => habilidadesPorPagina[pagina]))];
-    return { titulo, paginas, habilidades, topicos, abertura, verificacao, url };
+    return { titulo, paginas, habilidades, topicos, abertura, verificacao };
   }
 
   function unidade(titulo, ...aulas) {
@@ -100,8 +101,7 @@ window.CONTEUDOS = (() => {
           aula('Ácidos e bases em água', [21, 22],
             ['Funções inorgânicas e modelo de Arrhenius', 'Ionização, dissociação e força', 'Aula 5 completa: classificações, nomenclatura e aplicações', 'Teorias de Brønsted–Lowry e Lewis'],
             'O que o limão e o leite de magnésia têm em comum?',
-            'Justificar a classificação, nomear fórmulas e escolher o modelo ácido-base adequado.',
-            'aulas/1-serie/acidos-e-bases-em-agua.html'),
+            'Justificar a classificação, nomear fórmulas e escolher o modelo ácido-base adequado.'),
           aula('Classificação e nomenclatura de ácidos e bases', [21, 22],
             ['Hidrácidos e oxiácidos', 'Hidrogênios ionizáveis e hidroxilas na fórmula', 'Nomes usuais de ácidos e nomenclatura dos hidróxidos', 'Força de ácidos e bases como aprofundamento'],
             'O que a fórmula nos permite classificar e o que depende do comportamento em água?',

@@ -126,3 +126,86 @@ button:disabled { opacity: 0.56; cursor: default; }
 @media (prefers-reduced-motion: no-preference) {
   .progress span { transition: width 140ms ease-out; }
 }
+
+/* ---------- Recursos comuns das aulas (docs/ia/03-componentes.md) ---------- */
+
+/* Controles: Início e Índice juntos à esquerda */
+.controles-lado { display: flex; gap: .4rem; justify-self: start; }
+
+/* Perguntas: marcas da resposta revelada (texto e cor) */
+.opt.certa { background: #e3f4ea; box-shadow: inset 0 0 0 2px var(--acento); }
+.opt.errada { background: #fbe9e4; box-shadow: inset 0 0 0 2px var(--acido); }
+.opt .marca { font-weight: 800; white-space: nowrap; }
+.opt.certa .marca { color: var(--acento); }
+.opt.errada .marca { color: var(--acido); }
+.explica {
+  max-width: 66ch;
+  padding: .55rem .9rem;
+  font-size: .88em;
+  border-inline-start: .24rem solid var(--acido);
+  border-radius: .25rem var(--raio) var(--raio) .25rem;
+  background: var(--paper);
+}
+
+/* "Muita gente pensa que..." × "Na verdade" */
+.mito { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.mito > div { padding: clamp(.8rem, 2vw, 1.3rem); border-radius: var(--raio); background: var(--paper); border: 1px solid var(--borda); }
+.mito .pensa { border-top: .3rem solid #b4a18a; }
+.mito .verdade { border-top: .3rem solid var(--acento); }
+.mito .rotulo { display: block; margin-bottom: .35rem; font-size: .8em; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.mito .pensa .rotulo { color: #6b5a45; }
+.mito .verdade .rotulo { color: var(--acento); }
+
+/* Exemplo resolvido em passos numerados (cada passo pode ser .frag) */
+.resolucao { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; counter-reset: etapa; }
+.resolucao > li { counter-increment: etapa; display: grid; grid-template-columns: 2.1em 1fr; gap: .6rem; align-items: baseline; margin: 0;
+  padding: .55rem .9rem; background: var(--paper); border: 1px solid var(--borda); border-radius: var(--raio); }
+.resolucao > li::before { content: counter(etapa); display: grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%;
+  background: var(--acento); color: var(--paper); font-weight: 800; font-size: .9em; }
+.resolucao .resultado { font-weight: 800; color: var(--acento); }
+
+/* Pausa entre períodos */
+.s-pausa { background: var(--acento); color: var(--paper); }
+.s-pausa :is(h2, .contexto) { color: var(--paper); }
+.s-pausa .cartao { color: var(--ink); }
+.s-pausa .retomada { display: grid; gap: .5rem; }
+
+/* Índice de partes na capa */
+.partes { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: 0; list-style: none; }
+.partes li { margin: 0; }
+.partes a { display: inline-flex; gap: .4em; align-items: baseline; padding: .35rem .7rem; border: 1px solid var(--acento); border-radius: .5rem;
+  background: var(--paper); color: var(--acento); font-weight: 700; font-size: .85em; text-decoration: none; }
+.partes a:hover, .partes a:focus-visible { background: var(--destaque); }
+.partes small { font-weight: 600; color: var(--secundaria); }
+
+/* Índice de slides */
+dialog.indice { width: min(46rem, calc(100vw - 2rem)); max-height: min(85vh, 46rem); padding: 0; border: 1px solid var(--borda);
+  border-radius: var(--raio); background: var(--paper); color: var(--ink); box-shadow: 0 20px 60px #0004; }
+dialog.indice::backdrop { background: #10221e99; }
+.indice-topo { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: .7rem 1rem; background: var(--paper); border-bottom: 1px solid var(--borda); }
+.indice-titulo { font-weight: 800; }
+dialog.indice section { padding: .4rem 1rem .8rem; }
+dialog.indice h2 { font-size: 1rem; letter-spacing: 0; margin: .5rem 0 .3rem; color: var(--acento); }
+dialog.indice ol { list-style: none; padding: 0; margin: 0; display: grid; gap: .15rem; }
+dialog.indice li { margin: 0; }
+dialog.indice li button { width: 100%; min-height: 2.4rem; text-align: left; border-color: transparent; font-weight: 600; font-size: .95rem; }
+dialog.indice li button:hover { background: var(--destaque); }
+dialog.indice li button[aria-current="true"] { background: var(--destaque); box-shadow: inset 0 0 0 2px var(--acento); }
+dialog.indice .num { display: inline-block; min-width: 2.2em; color: var(--secundaria); font-variant-numeric: tabular-nums; }
+
+/* Animações e figuras grandes */
+.anim { display: grid; gap: .6rem; padding: clamp(.6rem, 1.5vw, 1rem); background: var(--paper); border: 1px solid var(--borda); border-radius: var(--raio); }
+.anim svg { display: block; width: 100%; height: auto; max-height: 44vh; }
+.anim-ctr { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
+.anim-leitura { min-height: 2.6em; font-size: .92em; color: var(--secundaria); }
+.anim .ativo { color: var(--paper); background: var(--acento); border-color: var(--acento); }
+
+@media (max-width: 700px) {
+  .mito { grid-template-columns: 1fr; }
+  .controles-lado { gap: .25rem; }
+  .controles { gap: .3rem; padding-inline: .4rem; }
+  .controles button { white-space: nowrap; padding-inline: .5rem; }
+  #count { min-width: 0; font-size: .85rem; }
+  .anim svg { max-height: none; }
+}

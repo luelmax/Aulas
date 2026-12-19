@@ -31,9 +31,10 @@
       rotular('Referência', `${aula.habilidades.join(' · ')} · p. ${aula.paginas.join(', ')}`, 'habilidades'),
     );
 
-    if (aula.url) {
+    const publicada = (window.PUBLICADAS || {})[aula.titulo];
+    if (publicada) {
       const link = elemento('a', 'Abrir aula: ' + aula.titulo);
-      link.href = aula.url;
+      link.href = publicada.url;
       const paragrafo = elemento('p');
       paragrafo.append(link);
       corpo.append(paragrafo);

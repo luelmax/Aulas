@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Aulas interativas de Química para o ensino médio da Sedu ES, com o professor Luel Maximiano.">
   <title>Aulas de Química · Prof. Luel Maximiano</title>
-  <link rel="stylesheet" href="assets/css/tema.css?v=1">
-  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="stylesheet" href="assets/css/tema.css?v=7">
+  <link rel="stylesheet" href="assets/css/site.css?v=7">
+  <script defer src="assets/data/conteudos.js?v=7"></script>
+  <script defer src="assets/data/publicadas.js?v=7"></script>
+  <script defer src="assets/js/inicio.js?v=7"></script>
 </head>
 <body>
   <header class="cabecalho">
@@ -18,20 +21,27 @@
 
   <main class="largura inicio">
     <div class="apresentacao">
-      <p class="serie">Ensino médio · 1ª série</p>
+      <p class="serie">Ensino médio · Sedu ES</p>
       <h1>Aulas de Química</h1>
       <p class="introducao">Acompanhe os slides em sala e retome os exemplos e exercícios no seu ritmo.</p>
     </div>
 
-    <article class="aula" aria-labelledby="titulo-aula">
-      <div class="conteudo">
-        <p class="tipo">Funções inorgânicas · Aula 5 · 3º trimestre</p>
-        <h2 id="titulo-aula">Ácidos e bases</h2>
-        <p>Estude definições, propriedades e aplicações. Classifique compostos, pratique a nomenclatura e compare três teorias ácido-base.</p>
-      </div>
-      <a class="abrir" href="aulas/1-serie/acidos-e-bases-em-agua.html" aria-label="Abrir aula sobre ácidos e bases em água">Abrir aula</a>
-    </article>
-    <p class="atalho-planejamento"><a href="planejamento.html">Ver planejamento por série</a></p>
+    <div class="series" role="tablist" aria-label="Série">
+      <button type="button" role="tab" id="aba-1" aria-controls="painel" data-serie="1">1ª série</button>
+      <button type="button" role="tab" id="aba-2" aria-controls="painel" data-serie="2">2ª série</button>
+      <button type="button" role="tab" id="aba-3" aria-controls="painel" data-serie="3">3ª série</button>
+    </div>
+
+    <div class="secoes" role="group" aria-label="O que mostrar">
+      <button type="button" data-secao="aulas" aria-pressed="true">Aulas</button>
+      <button type="button" data-secao="materiais" aria-pressed="false">Materiais</button>
+    </div>
+
+    <p id="resumo" class="resumo" aria-live="polite"></p>
+    <div id="painel" role="tabpanel"></div>
+    <noscript><p>Ative o JavaScript do navegador para ver a lista de aulas. Todos os arquivos funcionam offline.</p></noscript>
+
+    <p class="atalho-planejamento"><a href="planejamento.html">Ver o planejamento completo por série</a></p>
   </main>
 </body>
 </html>
